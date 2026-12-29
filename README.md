@@ -24,8 +24,10 @@ python -m quand_semer
 Départ : au moins 20 mm en 3 jours, entre le 1er octobre et le 15 janvier.
 Faux départ : au moins 15 jours secs de suite dans les 30 jours suivants.
 
-Ces seuils sont des hypothèses. À Settat, on passe de 12 faux départs à 28 avec 10 jours secs,
-et à 6 avec 20 jours. Il faut donc les faire valider par un agronome.
+La règle de départ (20 mm en 3 jours, puis 30 jours surveillés) vient de Sivakumar, 1988, pour le
+Sahel. Elle n'accepte pas plus de 7 jours secs. Le seuil de 15 jours est un choix du projet, sans
+source, et il change tout : à Settat, on passe de 12 faux départs à 28 avec 10 jours secs, et à 6
+avec 20 jours. Il faut donc le faire valider par un agronome.
 
 ## Limites
 
@@ -33,9 +35,8 @@ et à 6 avec 20 jours. Il faut donc les faire valider par un agronome.
 - Les pluies viennent d'un modèle corrigé par des observations (MERRA-2), pas de pluviomètres.
 - Le bucket AWS s'arrêtait au 30 novembre 2026 le 29 décembre. Pour le service en direct, utiliser
   l'API NASA POWER, dont le retard annoncé est de 2 à 7 jours.
-- Le bon moment pour semer fait débat : une étude trouve de meilleurs rendements simulés fin octobre
-  et fin novembre à Rhamna (https://www.nature.com/articles/s41598-021-02668-3), une autre en
-  décembre dans la zone favorable (https://orbi.uliege.be/handle/2268/343565).
+- Le bon moment pour semer fait débat : du 25 octobre au 25 novembre à Rhamna (Briak et Kebede,
+  2021), en décembre dans la zone favorable (Loudiyi et al., 2026). Ce sont des simulations.
 
 ## Page web
 
@@ -47,11 +48,30 @@ python web/exporter_carte.py
 python web/exporter.py
 ```
 
+La page est en français, anglais et arabe. Tous ses textes sont dans `web/langues.js`.
+
 ## Sources
 
-- Pluie, température et eau dans le sol : [NASA POWER](https://power.larc.nasa.gov/), données MERRA-2.
-- Contour du pays : [Natural Earth](https://www.naturalearthdata.com/), domaine public, version
-  suivant le point de vue marocain.
+Données et carte :
+
+- Pluie (PRECTOTCORR), température maximale (T2M_MAX), eau dans le sol (GWETROOT) :
+  [NASA POWER](https://power.larc.nasa.gov/), données MERRA-2 quotidiennes consultées le 29 décembre 2026.
+  *The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research
+  Center's Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth
+  Science Division.* ([comment citer](https://power.larc.nasa.gov/docs/referencing/))
+- GWETROOT couvre environ le premier mètre du sol, de 0 (sec) à 1 (saturé) : [définition](https://power.larc.nasa.gov/api/system/manager/parameters/GWETROOT?community=ag&temporal=daily&metadata=true&user=DAVE).
+- Contour du pays : [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), domaine public, version suivant le point de vue marocain.
+- Police de la page : [Alexandria](https://fonts.google.com/specimen/Alexandria), Google Fonts.
+
+Définitions et études :
+
+- Sivakumar (1988), *Agricultural and Forest Meteorology* 42, 295-305, [doi](https://doi.org/10.1016/0168-1923(88)90039-1). Règle lue dans
+  Kouakou et al. (2026), *Frontiers in Climate*, [doi](https://doi.org/10.3389/fclim.2026.1793665), pas dans l'article d'origine.
+- Briak et Kebede (2021), *Scientific Reports* 11, [doi](https://doi.org/10.1038/s41598-021-02668-3). Résumé lu.
+- Loudiyi et al. (2026), *Next Sustainability* 7, 100298, [doi](https://doi.org/10.1016/j.nxsust.2026.100298). Résumé lu.
+
+Choix du projet, sans source : 15 jours secs, un jour sec à moins de 1 mm, la période du 1er octobre
+au 15 janvier, les limites des couleurs de la carte et les mots « sec » ou « humide ».
 
 ## Structure
 
@@ -60,6 +80,7 @@ src/quand_semer/donnees.py   télécharge les données NASA
 src/quand_semer/saison.py    départ et faux départ
 src/quand_semer/__main__.py  bilan des trois zones
 web/index.html               carte et graphique des pluies
+web/langues.js               textes en français, anglais, arabe
 web/exporter_carte.py        calcule carte.js, tout le Maroc
 web/exporter.py              calcule campagnes.js, trois villes
 web/maroc.json               contour du pays

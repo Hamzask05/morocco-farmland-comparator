@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Quand semer ?</title>
-<meta name="description" content="Page en français sur le climat d'un champ au Maroc. On choisit une ville ou on touche la carte, et quatre boutons donnent l'eau dans le sol, la pluie, la chaleur et les fausses pluies, avec une réponse simple et une carte en couleurs. En dessous, un graphique montre la pluie jour par jour à Settat, Meknès et Safi.">
+<meta name="description" content="Page en français, anglais et arabe sur le climat d'un champ au Maroc : eau dans le sol, pluie, chaleur et fausses pluies, avec une carte en couleurs et la pluie jour par jour à Settat, Meknès et Safi.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@350;500;700&display=swap">
 <style>
@@ -16,7 +16,7 @@ header{background:var(--bande);color:#fff;padding-block:28px}
 header .large{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 28px;align-items:end}
 h1{font-size:clamp(30px,5.4vw,48px);line-height:1.1;font-weight:700;margin:0;text-wrap:balance}
 .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-button{font:inherit;color:#fff;background:transparent;border:1px solid #ffffff80;border-radius:6px;padding:10px 12px;min-height:44px;text-align:left;cursor:pointer}
+button{font:inherit;color:#fff;background:transparent;border:1px solid #ffffff80;border-radius:6px;padding:10px 12px;min-height:44px;text-align:start;cursor:pointer}
 button b{display:block;font-weight:700;font-size:18px}
 button[aria-pressed=true]{background:#fff;color:#174f86;border-color:#fff}
 :focus-visible{outline:3px solid var(--sec);outline-offset:3px}
@@ -30,11 +30,11 @@ svg#carte{display:block;width:100%;touch-action:pan-y;cursor:pointer}
 svg text{fill:var(--doux);font-size:13px}
 .limites{border-top:1px solid var(--trait)}
 .limites p,.limites li{max-width:68ch}
-.limites ul{padding-left:20px}
+.limites ul{padding-inline-start:20px}
 .limites li{margin-bottom:8px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--trait)}
+th,td{text-align:start;padding:6px 0;padding-inline-end:8px;border-bottom:1px solid var(--trait)}
 .carte{display:grid;grid-template:"couches couches" auto "plan reponse" auto "plan pluies" 1fr/minmax(0,1.15fr) minmax(0,1fr);gap:26px 32px;align-items:start}
 .couches{grid-area:couches;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .couches button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;align-items:center;align-content:center;padding:10px}
@@ -50,7 +50,7 @@ th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--trait)
 .echelle i{display:block;height:14px;margin-bottom:5px}
 .echelle .ici::before{content:"";position:absolute;top:5px;left:calc(50% - 8px);border:8px solid transparent;border-top:11px solid var(--ink);border-bottom:0}
 .echelle .ici{font-weight:700}
-.petit i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.petit i{display:inline-block;width:14px;height:14px;margin-inline-end:6px;vertical-align:-2px}
 label{font-weight:500;display:block;margin-bottom:6px}
 select{font:inherit;width:100%;min-height:48px;padding:8px 12px;color:var(--ink);background:var(--bg);border:1px solid var(--doux);border-radius:6px}
 #lieu{margin:0 0 6px}
@@ -60,14 +60,19 @@ select{font:inherit;width:100%;min-height:48px;padding:8px 12px;color:var(--ink)
 .clair button{color:var(--ink);border-color:var(--doux)}
 .clair button[aria-pressed=true]{background:var(--bande);color:#fff;border-color:var(--bande)}
 a{color:inherit}
+svg{direction:ltr}
+.langues{grid-column:1/-1;display:flex;justify-content:flex-end;gap:4px}
+.langues button{border-color:transparent;padding:8px 12px;font-size:15px}
+.langues button[aria-pressed=true]{border-color:#fff;background:transparent;color:#fff;font-weight:700}
 @media(max-width:700px){header{padding-block:20px}header .large{grid-template-columns:minmax(0,1fr)}.carte{grid-template:"couches" auto "reponse" auto "plan" auto "pluies" auto/minmax(0,1fr);gap:20px;padding-top:20px}.couches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header><div class="large">
-  <h1>Le climat de votre champ</h1>
+  <div class="langues" id="langues"><button data-langue="fr" lang="fr">Français</button><button data-langue="en" lang="en">English</button><button data-langue="ar" lang="ar">العربية</button></div>
+  <h1 data-t="titre"></h1>
   <div>
-    <label for="ville">Où est votre champ ?</label>
+    <label for="ville" data-t="ou"></label>
     <select id="ville"></select>
   </div>
 </div></header>
@@ -82,44 +87,57 @@ a{color:inherit}
     </div>
     <div class="plan">
       <h2 id="question"></h2>
-      <p class="petit">Touchez la carte pour choisir un autre endroit.</p>
+      <p class="petit" data-t="toucher"></p>
       <ul class="echelle" id="echelle"></ul>
       <p class="petit" id="vide"></p>
-      <svg id="maroc" role="img" aria-label="Carte du Maroc en couleurs. Choisissez une ville dans la liste pour lire les valeurs."></svg>
+      <svg id="maroc" role="img"></svg>
     </div>
   <section class="pluies">
     <h2 id="titre"></h2>
-    <p>Chaque ligne est une année, d'octobre à mi-février. Touchez une ligne pour la lire.</p>
+    <p data-t="pluiesAide"></p>
     <div class="zones clair" id="zones"></div>
     <ul class="legende">
-      <li><svg width="22" height="14" aria-hidden="true"><path d="M3 9v5M9 5v9M15 1v13" stroke="var(--pluie)" stroke-width="3"/></svg>Jour de pluie, plus haut s'il a plu beaucoup</li>
-      <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--pluie)"/></svg>Bonne pluie, et ça a continué</li>
-      <li><svg width="44" height="14" aria-hidden="true"><rect x="8" y="1" width="36" height="12" fill="var(--sec-fond)"/><path d="M7 1l6 6-6 6-6-6z" fill="var(--sec)"/></svg>Bonne pluie, puis longue sécheresse</li>
+      <li><svg width="22" height="14" aria-hidden="true"><path d="M3 9v5M9 5v9M15 1v13" stroke="var(--pluie)" stroke-width="3"/></svg><span data-t="legendePluie"></span></li>
+      <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--pluie)"/></svg><span data-t="legendeBon"></span></li>
+      <li><svg width="44" height="14" aria-hidden="true"><rect x="8" y="1" width="36" height="12" fill="var(--sec-fond)"/><path d="M7 1l6 6-6 6-6-6z" fill="var(--sec)"/></svg><span data-t="legendeFaux"></span></li>
     </ul>
     <p id="detail" aria-live="polite"></p>
     <svg id="carte" tabindex="0" role="img"></svg>
-    <details><summary>Voir les chiffres en tableau</summary><table><thead><tr><th>Campagne</th><th>Première grosse pluie</th><th>Jours secs</th><th>Ensuite</th></tr></thead><tbody id="lignes"></tbody></table></details>
+    <details><summary data-t="tableau"></summary><table><thead><tr id="colonnes"></tr></thead><tbody id="lignes"></tbody></table></details>
   </section>
   </section>
   <section class="limites">
-    <h2>Un prototype, pas un conseil agricole</h2>
-    <ul>
-      <li>« Première grosse pluie » : au moins 20 mm en 3 jours, entre le 1er octobre et le 15 janvier.</li>
-      <li>« Longue sécheresse » : au moins 15 jours de suite avec moins de 1 mm, dans les 30 jours suivants.</li>
-      <li>Ces seuils sont des hypothèses qu'aucun agronome n'a encore validées. À Settat, avec 10 jours secs au lieu de 15, on passe de 12 à 28 mauvaises années sur 42.</li>
-      <li>Une case de la carte mesure environ 55 km : la pluie dans votre champ peut être très différente.</li>
-      <li>La carte montre le passé. Elle ne prévoit pas encore la prochaine saison, et ne dit rien de la qualité des sols.</li>
-    </ul>
-    <h2>Sources</h2>
-    <ul>
-      <li>Pluie, température et eau dans le sol : <a href="https://power.larc.nasa.gov/">NASA POWER</a>, issues du modèle <a href="https://gmao.gsfc.nasa.gov/reanalysis/MERRA-2/">MERRA-2</a>. Ce ne sont pas des mesures prises dans les champs.</li>
-      <li>Contour du pays : <a href="https://www.naturalearthdata.com/">Natural Earth</a>, version suivant le point de vue marocain.</li>
-    </ul>
+    <h2 data-t="limitesTitre"></h2>
+    <ul id="limites"></ul>
+    <h2 data-t="sourcesTitre"></h2>
+    <ul id="sources"></ul>
   </section>
 </main>
+<script src="langues.js"></script>
 <script src="carte.js"></script>
 <script src="campagnes.js"></script>
 <script>
+// La langue : T contient les textes de langues.js, aRedessiner les parties à refaire quand elle change
+let T = TEXTES.fr;
+const aRedessiner = [];
+const ville = v => T.villes[v] ?? v;
+const jourMois = d => d.toLocaleDateString(T.locale, { day: "numeric", month: "long" }).replace(/^1 (?=\S+$)/, T === TEXTES.fr ? "1er " : "1 ");
+
+function changerLangue(langue) {
+  T = TEXTES[langue];
+  document.documentElement.lang = langue;
+  document.documentElement.dir = T.sens;
+  document.title = T.page;
+  for (const e of document.querySelectorAll("[data-t]")) e.textContent = T[e.dataset.t];
+  for (const b of document.querySelectorAll("[data-langue]")) b.setAttribute("aria-pressed", b.dataset.langue === langue);
+  document.getElementById("colonnes").innerHTML = T.colonnes.map(c => `<th>${c}</th>`).join("");
+  document.getElementById("limites").innerHTML = T.limites.map(l => `<li>${l}</li>`).join("");
+  document.getElementById("sources").innerHTML = T.sources.map(l => `<li>${l}</li>`).join("");
+  for (const f of aRedessiner) f();
+  try { localStorage.setItem("langue", langue); } catch {} // retenue pour la prochaine visite
+}
+document.getElementById("langues").addEventListener("click", e => { const b = e.target.closest("button"); if (b) changerLangue(b.dataset.langue); });
+
 // La carte
 {
 const $ = id => document.getElementById(id);
@@ -128,37 +146,19 @@ const x = lon => (lon + 17.4) * X, y = lat => (36.2 - lat) * Y;
 const GRIS = "light-dark(#dfe4e8,#263743)";
 const teintes = (clair, sombre) => clair.map((c, i) => `light-dark(${c},${sombre[i]})`);
 
-// Une couche = une question, des seuils et cinq teintes
+// Une couche = une valeur, des seuils, une icône et cinq teintes (les textes sont dans langues.js)
 const COUCHES = {
-  sol: { nom: "Eau dans le sol", question: "Le sol est-il humide, d'octobre à mai ?",
-    court: c => `${c.sol} %`,
-    texte: c => [`Le sol est ${["très sec", "plutôt sec", "moyennement humide", "plutôt humide", "humide"][classe("sol", c)]}, d'octobre à mai.`, `Il contient en moyenne ${c.sol} % de l'eau qu'il peut retenir. ${rang("sol", c, "plus humide")}`],
+  sol: { valeur: c => c.sol, seuils: [35, 45, 55, 65],
     icone: '<path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9zM2 21h20"/>',
-    valeur: c => c.sol, seuils: [35, 45, 55, 65],
-    noms: ["très sec", "plutôt sec", "moyen", "plutôt humide", "humide"],
     teintes: teintes(["#d8eee6", "#a3d6c5", "#5fb39c", "#2b8872", "#0f5847"], ["#173f37", "#1f6153", "#2f8873", "#5bb39c", "#a8dccd"]) },
-  pluie: { nom: "Pluie", question: "Combien pleut-il d'octobre à mai ?",
-    court: c => `${c.pluie} mm`,
-    texte: c => [`Il tombe environ ${c.pluie} mm de pluie d'octobre à mai.`, `C'est une moyenne : certaines années sont bien plus sèches. ${rang("pluie", c, "plus arrosé")}`],
+  pluie: { valeur: c => c.pluie, seuils: [100, 200, 300, 450],
     icone: '<path d="M7 14a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1A3.5 3.5 0 0 1 17 14zM8 18l-1 3M13 18l-1 3M18 18l-1 3"/>',
-    valeur: c => c.pluie, seuils: [100, 200, 300, 450],
-    noms: ["moins de 100 mm", "100 à 200", "200 à 300", "300 à 450", "plus de 450"],
     teintes: teintes(["#d9e9f6", "#a9cdea", "#6aa7d8", "#2f7bbd", "#134c82"], ["#1c3a52", "#255a85", "#3179b5", "#5ba0da", "#a5d0f3"]) },
-  chaleur: { nom: "Chaleur", question: "Quelle chaleur l'après-midi, de mars à mai ?",
-    court: c => `${Math.round(c.chaleur)} °C`,
-    texte: c => [`De mars à mai, il fait environ ${Math.round(c.chaleur)} °C l'après-midi.`, `C'est une moyenne : certains jours sont bien plus chauds. ${rang("chaleur", c, "plus chaud")}`],
+  chaleur: { valeur: c => c.chaleur, seuils: [22, 25, 28, 31],
     icone: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
-    valeur: c => c.chaleur, seuils: [22, 25, 28, 31],
-    noms: ["moins de 22 °C", "22 à 25", "25 à 28", "28 à 31", "plus de 31"],
     teintes: teintes(["#fde0d6", "#f7b3a0", "#e87c66", "#c7453a", "#8a1f22"], ["#4a2523", "#7d3430", "#b34a41", "#de7263", "#f8b3a4"]) },
-  faux: { nom: "Fausses pluies", question: "La première grosse pluie trompe combien de fois sur 10 ?",
-    court: c => c.juges < 23 ? "Trop rare" : `${Math.round(c.faux / c.juges * 10)} sur 10`,
-    texte: c => c.juges < 23
-      ? ["Ici, les grosses pluies d'automne sont trop rares pour donner une réponse.", `Il y en a eu ${c.juges} années sur 45.`]
-      : [`Environ ${Math.round(c.faux / c.juges * 10)} fois sur 10, la première grosse pluie a été suivie d'une longue sécheresse.`, `Compté sur ${c.juges} années : ${c.faux} avec une longue sécheresse ensuite. La première grosse pluie arrive en général vers le ${jourMois(c.median)}.`],
+  faux: { valeur: c => c.juges < 23 ? null : Math.round(c.faux / c.juges * 10), seuils: [3, 4, 5, 6],
     icone: '<path d="M9 21c0-8 1-12 7-11 2 .3 3 2 3 4M10 13C7 10 4 11 3 14M4 21h14"/>',
-    valeur: c => c.juges < 23 ? null : Math.round(c.faux / c.juges * 10), seuils: [3, 4, 5, 6],
-    noms: ["2 ou moins", "3", "4", "5", "6 ou plus"], vide: "Gris : trop peu de grosses pluies pour le dire",
     teintes: teintes(["#fbe3cf", "#f3bd90", "#e39355", "#c2661f", "#8a3f0b"], ["#4a2e1a", "#7a4a24", "#a8632c", "#d9833f", "#f7b27a"]) },
 };
 // nom, latitude, longitude, position du nom sur la carte (vide : seulement dans la liste)
@@ -166,16 +166,21 @@ const VILLES = [["Agadir", 30.42, -9.6, "end"], ["Béni Mellal", 32.34, -6.35], 
   ["Errachidia", 31.93, -4.42, "start"], ["Fès", 34.03, -5, "start"], ["Kénitra", 34.26, -6.58], ["Laâyoune", 27.15, -13.2, "end"],
   ["Marrakech", 31.63, -7.99, "start"], ["Meknès", 33.9, -5.55], ["Ouarzazate", 30.92, -6.9], ["Oujda", 34.68, -1.91, "end"], ["Rabat", 34.02, -6.84, "end"],
   ["Safi", 32.3, -9.24, "end"], ["Settat", 33, -7.62, "start"], ["Tanger", 35.77, -5.8, "end"], ["Taza", 34.21, -4.01]];
-let couche = "sol", ici, lieu;
+let couche = "sol", ici, lieu; // lieu : fonction qui donne le nom de l'endroit dans la langue choisie
 
 const caseDe = (lat, lon) => CARTE.cases.find(c => Math.abs(c.lat - Math.round(lat * 2) / 2) < .01 && Math.abs(c.lon + 180 - Math.round((lon + 180) / .625) * .625) < .01);
 const classe = (k, c) => { const v = COUCHES[k].valeur(c); return v === null ? -1 : COUCHES[k].seuils.filter(s => v >= s).length; };
 // « Plus humide que 7 endroits sur 10 » : compare la case à toutes celles du pays
-const rang = (k, c, mot) => {
-  const n = Math.round(CARTE.cases.filter(a => a[k] < c[k]).length / CARTE.cases.length * 10);
-  return n === 0 ? `Presque tout le Maroc est ${mot}.` : n === 10 ? `C'est ${mot} que presque tout le Maroc.` : `C'est ${mot} ${n === 1 ? "qu'un endroit" : `que ${n} endroits`} sur 10 au Maroc.`;
-};
-const jourMois = j => new Date(2001, 9, 1 + j).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }).replace(/^1 /, "1er ");
+const rang = (k, c) => T.rang(Math.round(CARTE.cases.filter(a => a[k] < c[k]).length / CARTE.cases.length * 10), T[k].mot);
+
+// Chiffre court du bouton, puis phrase et précision de la réponse
+const court = (k, c) => { const v = COUCHES[k].valeur(c); return v === null ? T.faux.rare : T[k].court(Math.round(v)); };
+function textes(k, c) {
+  const v = COUCHES[k].valeur(c);
+  if (k !== "faux") return [T[k].phrase(Math.round(v), classe(k, c)), `${T[k].precision(v)} ${rang(k, c)}`];
+  if (v === null) return [T.faux.phraseRare, T.faux.precisionRare(c.juges)];
+  return [T.faux.phrase(v), T.faux.precision(c.faux, c.juges, jourMois(new Date(2001, 9, 1 + c.median)))];
+}
 
 function dessinerCarte() {
   const texte = 12.5 * 16.7 * X / ($("maroc").clientWidth || 600); // noms lisibles sur téléphone
@@ -185,21 +190,23 @@ function dessinerCarte() {
   $("maroc").innerHTML = `<clipPath id="pays"><path d="${bord}"/></clipPath><g clip-path="url(#pays)">`
     + CARTE.cases.map(c => { const k = classe(couche, c); return carre(c, `style="fill:${k < 0 ? GRIS : l.teintes[k]}"`); }).join("")
     + `</g><path d="${bord}" fill="none" stroke="var(--doux)" stroke-width="1.5"/>`
-    + VILLES.filter(v => v[3]).map(([n, lat, lon, cote]) => `<circle cx="${x(lon)}" cy="${y(lat)}" r="3.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/><text class="ville" font-size="${texte}" x="${x(lon) + (cote === "end" ? -1 : 1) * (n === "Settat" ? 22 : 8)}" y="${y(lat) + texte / 3}" text-anchor="${cote}">${n}</text>`).join("")
+    + VILLES.filter(v => v[3]).map(([n, lat, lon, cote]) => `<circle cx="${x(lon)}" cy="${y(lat)}" r="3.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/><text class="ville" font-size="${texte}" x="${x(lon) + (cote === "end" ? -1 : 1) * (n === "Settat" ? 22 : 8)}" y="${y(lat) + texte / 3}" text-anchor="${cote}">${ville(n)}</text>`).join("")
     + (ici ? carre(ici, 'fill="none" stroke="var(--ink)" stroke-width="3.5"') : "");
-  $("question").textContent = l.question;
+  $("question").textContent = T[couche].question;
+  $("maroc").setAttribute("aria-label", T.carteAide);
   const k = classe(couche, ici);
-  $("echelle").innerHTML = l.noms.map((n, i) => `<li${i === k ? ' class="ici"' : ""}><i style="background:${l.teintes[i]}"></i>${n}</li>`).join("");
-  $("vide").innerHTML = l.vide ? `<i style="background:${GRIS}"></i>${l.vide}` : "";
+  $("echelle").innerHTML = T[couche].noms.map((n, i) => `<li${i === k ? ' class="ici"' : ""}><i style="background:${l.teintes[i]}"></i>${n}</li>`).join("");
+  $("vide").innerHTML = T[couche].vide ? `<i style="background:${GRIS}"></i>${T[couche].vide}` : "";
   for (const b of $("couches").children) {
     b.setAttribute("aria-pressed", b.dataset.couche === couche);
-    b.querySelector("b").textContent = COUCHES[b.dataset.couche].court(ici);
+    b.querySelector("span").textContent = T[b.dataset.couche].nom;
+    b.querySelector("b").textContent = court(b.dataset.couche, ici);
   }
 }
 
 function repondre() {
-  const [phrase, precision] = COUCHES[couche].texte(ici), n = couche === "faux" ? COUCHES.faux.valeur(ici) : null;
-  $("lieu").textContent = lieu;
+  const [phrase, precision] = textes(couche, ici), n = couche === "faux" ? COUCHES.faux.valeur(ici) : null;
+  $("lieu").textContent = lieu();
   $("reponse").textContent = phrase;
   $("precision").textContent = precision;
   $("annees").style.display = n === null ? "none" : "";
@@ -218,13 +225,12 @@ function afficher() {
 function allerVille(n) {
   const [, lat, lon] = VILLES.find(v => v[0] === n);
   ici = caseDe(lat, lon);
-  lieu = `À ${n}`;
+  lieu = () => T.a(ville(n));
   afficher();
 }
 
-$("couches").innerHTML = Object.entries(COUCHES).map(([k, l]) => `<button data-couche="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.icone}</svg><span>${l.nom}</span><b></b></button>`).join("");
+$("couches").innerHTML = Object.entries(COUCHES).map(([k, l]) => `<button data-couche="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.icone}</svg><span></span><b></b></button>`).join("");
 $("couches").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { couche = b.dataset.couche; afficher(); } });
-$("ville").innerHTML = `<option value="" hidden>Endroit choisi sur la carte</option>` + VILLES.map(v => `<option>${v[0]}</option>`).join("");
 $("ville").addEventListener("change", e => allerVille(e.target.value));
 $("maroc").addEventListener("click", e => {
   const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($("maroc").getScreenCTM().inverse());
@@ -234,11 +240,21 @@ $("maroc").addEventListener("click", e => {
   const loin = v => Math.hypot((v[1] - lat) * 111, (v[2] - lon) * 111 * Math.cos(lat * Math.PI / 180));
   const proche = VILLES.reduce((a, b) => loin(a) < loin(b) ? a : b), km = Math.round(loin(proche) / 10) * 10;
   $("ville").value = "";
-  lieu = km < 20 ? `Près de ${proche[0]}` : `À environ ${km} km de ${proche[0]}`;
+  lieu = () => km < 20 ? T.pres(ville(proche[0])) : T.loin(km, ville(proche[0]));
   afficher();
 });
+
+// La liste garde le nom français comme valeur et affiche le nom traduit, trié dans la langue
+function remplirVilles() {
+  const choix = $("ville").value;
+  $("ville").innerHTML = `<option value="" hidden>${T.autreLieu}</option>`
+    + VILLES.map(v => v[0]).sort((a, b) => ville(a).localeCompare(ville(b), T.locale)).map(v => `<option value="${v}">${ville(v)}</option>`).join("");
+  $("ville").value = choix;
+}
+remplirVilles();
 $("ville").value = "Settat";
 allerVille("Settat");
+aRedessiner.push(remplirVilles, afficher);
 addEventListener("resize", dessinerCarte);
 }
 
@@ -246,23 +262,22 @@ addEventListener("resize", dessinerCarte);
 {
 const $ = id => document.getElementById(id);
 const JOURS = 137, HAUT = 16, GAUCHE = 46, ENTETE = 24;
-const MOIS = [["oct.", 0], ["nov.", 31], ["déc.", 61], ["janv.", 92], ["févr.", 123]];
+const MOIS = [[9, 0], [10, 31], [11, 61], [0, 92], [1, 123]]; // numéro du mois, premier jour depuis le 1er octobre
 let zone = "Settat", choisie = 0;
 
 // Dernière campagne en haut
 const lignes = () => [...ZONES[zone]].reverse();
 const nom = c => `${c.annee}-${c.annee + 1}`;
-const date = (c, jour) => new Date(c.annee, 9, 1 + jour).toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+const date = (c, jour) => jourMois(new Date(c.annee, 9, 1 + jour));
 const compte = z => {
   const jugees = ZONES[z].filter(c => "faux" in c);
   return [jugees.filter(c => c.faux).length, jugees.length];
 };
 
 function phrase(c) {
-  if (!("depart" in c)) return "pas de grosse pluie avant le 15 janvier.";
-  if (!("faux" in c)) return `grosse pluie le ${date(c, c.depart)}, données incomplètes ensuite.`;
-  const seche = c.seche ? `jusqu'à ${c.seche} jour${c.seche > 1 ? "s" : ""} sec${c.seche > 1 ? "s" : ""} de suite à partir du ${date(c, c.debut_seche)}` : "aucun jour sec";
-  return `grosse pluie le ${date(c, c.depart)}, puis ${seche}.`;
+  if (!("depart" in c)) return T.sansPluie;
+  if (!("faux" in c)) return T.incomplet(date(c, c.depart));
+  return T.annee(date(c, c.depart), c.seche, c.seche ? date(c, c.debut_seche) : "");
 }
 
 function dessiner() {
@@ -271,7 +286,7 @@ function dessiner() {
   const pas = (large - GAUCHE - 8) / JOURS, x = j => GAUCHE + j * pas;
   const cs = lignes(), bas = ENTETE + cs.length * HAUT;
   svg.setAttribute("height", bas + 4);
-  let s = MOIS.map(([m, j]) => `<path d="M${x(j)} ${ENTETE - 4}V${bas}" stroke="var(--trait)"/><text x="${x(j) + 3}" y="13">${m}</text>`).join("");
+  let s = MOIS.map(([m, j]) => `<path d="M${x(j)} ${ENTETE - 4}V${bas}" stroke="var(--trait)"/><text x="${x(j) + 3}" y="13">${new Date(2001, m, 1).toLocaleDateString(T.locale, { month: "short" })}</text>`).join("");
   cs.forEach((c, i) => {
     const y = ENTETE + i * HAUT, pied = y + HAUT - 2, milieu = y + HAUT / 2;
     if (i === choisie) s += `<rect x="0" y="${y}" width="${large}" height="${HAUT}" fill="var(--choix)"/>`;
@@ -288,15 +303,15 @@ function dessiner() {
   });
   svg.innerHTML = s;
   const c = cs[choisie];
-  $("detail").innerHTML = `<b>${nom(c)}</b> : ${phrase(c)}`;
+  $("detail").innerHTML = `<b>${nom(c)}</b>${T.deuxPoints}${phrase(c)}`;
 }
 
 function afficher() {
   const [faux, total] = compte(zone);
-  $("titre").textContent = `À ${zone}, la première grosse pluie a trompé ${faux} fois sur ${total}`;
-  $("carte").setAttribute("aria-label", `Pluie quotidienne d'octobre à mi-février à ${zone}, une ligne par campagne. Flèches haut et bas pour changer de campagne.`);
-  for (const b of $("zones").children) b.setAttribute("aria-pressed", b.dataset.zone === zone);
-  $("lignes").innerHTML = lignes().map(c => `<tr><td>${nom(c)}</td><td>${"depart" in c ? date(c, c.depart) : "aucun"}</td><td>${c.seche ?? ""}</td><td>${"faux" in c ? (c.faux ? "Longue sécheresse" : "Pluie suffisante") : ""}</td></tr>`).join("");
+  $("titre").textContent = T.pluiesTitre(ville(zone), faux, total);
+  $("carte").setAttribute("aria-label", T.pluiesAria(ville(zone)));
+  $("zones").innerHTML = Object.keys(ZONES).map(z => `<button data-zone="${z}" aria-pressed="${z === zone}"><b>${ville(z)}</b>${T.sur(...compte(z))}</button>`).join("");
+  $("lignes").innerHTML = lignes().map(c => `<tr><td>${nom(c)}</td><td>${"depart" in c ? date(c, c.depart) : T.aucun}</td><td>${c.seche ?? ""}</td><td>${"faux" in c ? (c.faux ? T.finFaux : T.finBon) : ""}</td></tr>`).join("");
   dessiner();
 }
 
@@ -306,10 +321,9 @@ const choisir = i => {
 };
 const viser = e => choisir(Math.floor((e.clientY - $("carte").getBoundingClientRect().top - ENTETE) / HAUT));
 
-$("zones").innerHTML = Object.keys(ZONES).map(z => `<button data-zone="${z}"><b>${z}</b>${compte(z).join(" sur ")}</button>`).join("");
 $("zones").addEventListener("click", e => {
   const b = e.target.closest("button");
-  if (b) { zone = b.dataset.zone; afficher(); }
+  if (b) { zone = b.dataset.zone; afficher(); $("zones").querySelector("[aria-pressed=true]").focus(); }
 });
 $("carte").addEventListener("pointermove", e => { if (e.pointerType === "mouse") viser(e); });
 $("carte").addEventListener("click", viser);
@@ -318,10 +332,15 @@ $("carte").addEventListener("keydown", e => {
   if (d) { e.preventDefault(); choisir(choisie + d); }
 });
 choisie = Math.max(0, lignes().findIndex(c => c.faux));
+aRedessiner.push(afficher);
 afficher();
 const taille = new ResizeObserver(dessiner);
 taille.observe($("carte"));
 }
+
+let langue = "fr";
+try { langue = localStorage.getItem("langue") ?? langue; } catch {}
+changerLangue(langue in TEXTES ? langue : "fr");
 </script>
 </body>
 </html>
