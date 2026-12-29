@@ -9,9 +9,8 @@ import pandas as pd
 
 from quand_semer.__main__ import ZONES
 from quand_semer.donnees import serie
-from quand_semer.saison import Regle, bilan
+from quand_semer.saison import Regle, bilan, campagnes_finies
 
-ANNEES = range(1981, 2026)
 DOSSIER = Path(__file__).parent
 
 
@@ -24,7 +23,7 @@ def debut_seche(pluie: pd.Series, depart: pd.Timestamp, longueur: int, regle: Re
 
 def campagnes(pluie: pd.Series, regle: Regle = Regle()) -> list[dict]:
     lignes = []
-    for annee, b in bilan(pluie, ANNEES, regle).iterrows():
+    for annee, b in bilan(pluie, campagnes_finies(pluie.index[-1], regle), regle).iterrows():
         origine = pd.Timestamp(f"{annee}-{regle.debut}")
         fin = pd.Timestamp(f"{annee + 1}-{regle.fin}") + pd.Timedelta(days=regle.horizon)
         ligne = {"annee": annee, "pluie": pluie[origine:fin].round(1).tolist()}

@@ -18,6 +18,12 @@ class Regle:
     horizon: int = 30  # période surveillée après le déclenchement
 
 
+def campagnes_finies(fin: pd.Timestamp, regle: Regle = Regle()) -> range:
+    """Campagnes dont toute la période surveillée est connue au jour `fin`, depuis 1981."""
+    surveillee = pd.Timestamp(f"{fin.year}-{regle.fin}") + pd.Timedelta(days=regle.horizon)
+    return range(1981, fin.year if fin >= surveillee else fin.year - 1)
+
+
 def declencheurs(pluie: pd.Series, annee: int, regle: Regle = Regle()) -> pd.DatetimeIndex:
     """Jours de la campagne `annee` où la règle de pluie est remplie.
 

@@ -1,7 +1,8 @@
 """Prépare la carte : python web/exporter_carte.py
 
 Pour chaque case de la grille NASA qui touche le Maroc : faux départs passés, pluie,
-chaleur du printemps et humidité du sol.
+chaleur du printemps et humidité du sol. La qualité du sol et la région, qui ne changent pas
+chaque mois, sont reprises de l'ancien carte.js (voir exporter_sols.py).
 Contour : Natural Earth (domaine public), version « point de vue marocain ».
 """
 import json
@@ -12,9 +13,8 @@ import numpy as np
 import pandas as pd
 
 from quand_semer.donnees import serie
-from quand_semer.saison import bilan
+from quand_semer.saison import bilan, campagnes_finies
 
-ANNEES = range(1981, 2026)
 DOSSIER = Path(__file__).parent
 PAS_LAT, PAS_LON = 0.5, 0.625
 SAISON = [10, 11, 12, 1, 2, 3, 4, 5]
@@ -44,13 +44,15 @@ def cases(contours: list) -> list[tuple[float, float]]:
 
 def moyenne(s: pd.Series, mois: list[int]) -> float:
     """Moyenne des jours de ces mois, sur les campagnes complètes (octobre à mai)."""
-    s = s["1981-10-01":"2026-05-31"]
+    fin = s.index[-1]
+    derniere = fin.year if (fin.month, fin.day) >= (5, 31) else fin.year - 1
+    s = s["1981-10-01":f"{derniere}-05-31"]
     return float(s[s.index.month.isin(mois)].mean())
 
 
 def resume(lat: float, lon: float) -> dict:
     pluie = serie("PRECTOTCORR", lat, lon)
-    b = bilan(pluie, ANNEES)
+    b = bilan(pluie, campagnes_finies(pluie.index[-1]))
     juges = b.faux_depart.dropna()
     jours = sorted((d - d.replace(year=c, month=10, day=1)).days for c, d in b.depart.dropna().items())
     return {
@@ -72,7 +74,18 @@ if __name__ == "__main__":
         for variable in ("PRECTOTCORR", "T2M_MAX", "GWETROOT"):
             serie(variable, lat, lon)
     with ThreadPoolExecutor(8) as groupe:
-        carte = {"contours": contours, "cases": list(groupe.map(lambda p: resume(*p), points))}
+        nouvelles = list(groupe.map(lambda p: resume(*p), points))
+    fichier = DOSSIER / "carte.js"
+    anciennes = {}
+    if fichier.exists():
+        texte = fichier.read_text(encoding="utf-8").removeprefix("const CARTE = ").rstrip(";\n")
+        anciennes = {(c["lat"], c["lon"]): c for c in json.loads(texte)["cases"]}
+    carte = {
+        "fin": str(serie("PRECTOTCORR", *points[0]).index[-1].date()),  # dernier jour de données
+        "lu": str(pd.Timestamp.today().date()),  # jour où elles ont été téléchargées
+        "contours": contours,
+        "cases": [anciennes.get((c["lat"], c["lon"]), {}) | c for c in nouvelles],
+    }
     texte = json.dumps(carte, separators=(",", ":"))
-    (DOSSIER / "carte.js").write_text(f"const CARTE = {texte};\n", encoding="utf-8")
+    fichier.write_text(f"const CARTE = {texte};\n", encoding="utf-8")
     print(len(carte["cases"]), "cases")

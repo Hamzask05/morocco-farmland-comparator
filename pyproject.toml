@@ -3,7 +3,7 @@ name = "quand-semer"
 version = "0.1.0"
 description = "Repérer les faux départs de la pluie au Maroc"
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas", "requests", "numcodecs<0.16"]
+dependencies = ["numpy", "pandas", "requests", "numcodecs<0.16", "tifffile"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
