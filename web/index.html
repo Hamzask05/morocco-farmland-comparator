@@ -148,6 +148,7 @@ footer .sources li{max-width:80ch}
     <div class="cle">
       <ul id="echelle"></ul>
       <p class="petit" id="vide"></p>
+      <p class="petit" id="maj"></p>
     </div>
   </section>
   <div class="champs" id="champs">
@@ -219,6 +220,7 @@ function changerLangue(langue) {
   document.getElementById("projet").innerHTML = T.projet.map(l => `<p>${l}</p>`).join("");
   document.getElementById("publics").innerHTML = T.publics.map(([qui, quoi]) => `<div><h3>${qui}</h3><p>${quoi}</p></div>`).join("");
   for (const k of ["auteur", "regionsNote"]) document.getElementById(k).innerHTML = T[k];
+  document.getElementById("maj").textContent = T.maj.replace("{fin}", jour(CARTE.fin));
   document.getElementById("limites").innerHTML = T.limites.map(l => `<li>${l}</li>`).join("");
   document.getElementById("sources").innerHTML = T.sources.map(l => `<li>${l}</li>`).join("").replace("{fin}", jour(CARTE.fin)).replace("{lu}", jour(CARTE.lu));
   for (const f of aRedessiner) f();

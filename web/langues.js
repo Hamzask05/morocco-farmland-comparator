@@ -67,6 +67,7 @@ const TEXTES = {
     tableau: "Voir les chiffres en tableau", colonnes: ["Année", "Première grosse pluie", "Jours secs", "Ensuite"],
     aucun: "aucune", finFaux: "Longue sécheresse", finBon: "Pluie suffisante",
     auteur: "Auteur : <b>Hamza Skali</b>. Pour me contacter : <a href='https://www.linkedin.com/in/hamzaskali'>LinkedIn</a> ou <a href='https://github.com/Hamzask05'>GitHub</a>.",
+    maj: "Climat mis à jour chaque mois : données de la NASA jusqu'au {fin}. Les moyennes ne comptent que les saisons finies. Sols : SoilGrids 2.0, étude de 2021.",
     limitesTitre: "Un prototype, pas un conseil agricole",
     limites: [
       "« Première grosse pluie » : au moins 20 mm en 3 jours, entre le 1er octobre et le 15 janvier.",
@@ -158,6 +159,7 @@ const TEXTES = {
     tableau: "See the numbers in a table", colonnes: ["Year", "First heavy rain", "Dry days", "Afterwards"],
     aucun: "none", finFaux: "Long dry spell", finBon: "Enough rain",
     auteur: "Author: <b>Hamza Skali</b>. To contact me: <a href='https://www.linkedin.com/in/hamzaskali'>LinkedIn</a> or <a href='https://github.com/Hamzask05'>GitHub</a>.",
+    maj: "Climate updated every month: NASA data up to {fin}. Averages only count finished seasons. Soil: SoilGrids 2.0, 2021 study.",
     limitesTitre: "A prototype, not farming advice",
     limites: [
       "“First heavy rain”: at least 20 mm in 3 days, between 1 October and 15 January.",
@@ -251,6 +253,7 @@ const TEXTES = {
     tableau: "عرض الأرقام في جدول", colonnes: ["السنة", "أول مطر غزير", "الأيام الجافة", "ما حدث بعده"],
     aucun: "لا يوجد", finFaux: "جفاف طويل", finBon: "مطر كافٍ",
     auteur: "صاحب الموقع: <b>Hamza Skali</b>. للتواصل معي: <a href='https://www.linkedin.com/in/hamzaskali'>LinkedIn</a> أو <a href='https://github.com/Hamzask05'>GitHub</a>.",
+    maj: "يُحدَّث المناخ كل شهر: بيانات ناسا إلى غاية {fin}. لا تحسب المعدلات إلا المواسم المنتهية. التربة: SoilGrids 2.0، دراسة سنة 2021.",
     limitesTitre: "نموذج تجريبي وليس نصيحة فلاحية",
     limites: [
       "«أول مطر غزير»: 20 ملم على الأقل في 3 أيام، بين فاتح أكتوبر و15 يناير.",
