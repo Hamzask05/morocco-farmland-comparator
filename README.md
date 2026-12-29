@@ -77,8 +77,7 @@ avec 20 jours. Il faut donc le faire valider par un agronome.
   Les faux départs sont donc moins sûrs là où l'écart est grand. Settat n'a pas de station dans ce fichier.
 - La qualité du sol vient d'un modèle mondial, pas d'analyses de terrain. La note ne voit ni le sel, ni
   la profondeur du sol.
-- Pas de prix à l'hectare : nous n'avons trouvé aucun prix officiel, et les cabinets qui publient des
-  estimations interdisent de les reproduire sans leur accord écrit.
+- Pas de prix à l'hectare : nous n'avons trouvé aucune source officielle et réutilisable.
 - Le classement des régions ne tient pas compte de l'irrigation et ne dit rien des prix.
 - Le bucket AWS s'arrêtait au 30 novembre 2026 le 29 décembre. Pour le service en direct, utiliser
   l'API NASA POWER, dont le retard annoncé est de 2 à 7 jours.
@@ -147,6 +146,8 @@ Le nom de l'auteur mène à la photo d'origine.
 
 Définitions et études :
 
+- Ce qui fait changer le prix d'une terre : Agosta et al. (2025), *Land* 14(5), 978, [doi](https://doi.org/10.3390/land14050978), CC BY 4.0.
+  Synthèse d'études de plusieurs pays, sans chiffre marocain.
 - Sivakumar (1988), *Agricultural and Forest Meteorology* 42, 295-305, [doi](https://doi.org/10.1016/0168-1923(88)90039-1). Règle lue dans
   Kouadio et al. (2026), *Frontiers in Climate*, [doi](https://doi.org/10.3389/fclim.2026.1793665), pas dans l'article d'origine.
 - Briak et Kebede (2021), *Scientific Reports* 11, [doi](https://doi.org/10.1038/s41598-021-02668-3). Résumé lu.
