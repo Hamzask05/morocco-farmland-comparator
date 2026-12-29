@@ -1,6 +1,6 @@
-"""Prépare les données de la page web : python web/exporter.py
+"""Prepare the year-by-year data of the page: python web/exporter.py
 
-La règle du faux départ reste dans saison.py : ici, on ne fait que mettre en forme.
+The false start rule stays in saison.py: this file only formats the result.
 """
 import json
 from pathlib import Path
@@ -15,7 +15,7 @@ DOSSIER = Path(__file__).parent
 
 
 def debut_seche(pluie: pd.Series, depart: pd.Timestamp, longueur: int, regle: Regle) -> pd.Timestamp:
-    """Premier jour de la plus longue suite de jours secs après le départ."""
+    """First day of the longest dry run after the onset."""
     suite = pluie[depart + pd.Timedelta(days=1) : depart + pd.Timedelta(days=regle.horizon)]
     secs = (suite < regle.jour_sec_mm).rolling(longueur).sum()
     return secs.index[secs == longueur][0] - pd.Timedelta(days=longueur - 1)
@@ -43,4 +43,4 @@ if __name__ == "__main__":
     texte = json.dumps(zones, ensure_ascii=False, separators=(",", ":"))
     (DOSSIER / "campagnes.js").write_text(f"const ZONES = {texte};\n", encoding="utf-8")
     for nom, lignes in zones.items():
-        print(nom, ":", sum(l.get("faux", False) for l in lignes), "faux départs")
+        print(nom + ":", sum(l.get("faux", False) for l in lignes), "false starts")

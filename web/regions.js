@@ -1,10 +1,10 @@
-// Pluie mesurée d'octobre à mai aux stations météo, en mm, normales officielles 1991-2020 :
+// Rain measured at weather stations from October to May, in mm, official 1991-2020 normals:
 // https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/Morocco/CSV/
 const STATIONS = {
   "Agadir": 224, "Casablanca": 393, "Errachidia": 100, "Fès": 448, "Kénitra": 513, "Marrakech": 196,
   "Meknès": 426, "Ouarzazate": 79, "Oujda": 240, "Rabat": 504, "Safi": 357, "Taza": 522,
 };
-// Photos sous licence Creative Commons, réduites à 1200 pixels et recadrées à l'affichage. Rien trouvé de sûr pour les trois autres régions.
+// Creative Commons photos, resized to 1200 pixels and cropped on display. Nothing reliable found for the other three regions.
 const PHOTOS = {
   "MA-01": { fichier: "photos/tetouan.jpg", auteur: "Adiluss", licence: "CC BY-SA 4.0", texte: "https://creativecommons.org/licenses/by-sa/4.0/",
     page: "https://commons.wikimedia.org/wiki/File:A_Valley_Between_Tetouan_and_Chefchaouen_R%C3%A9gion_of_Rif_Morocco.jpg",

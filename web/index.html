@@ -5,6 +5,7 @@
 <title>Comparateur de terres agricoles au Maroc</title>
 <meta name="description" content="Comparateur de terres agricoles au Maroc : comparez l'eau dans le sol, la pluie, la chaleur et les fausses pluies de deux endroits, à partir de plus de quarante ans de données de la NASA. Pour les agriculteurs et pour ceux qui veulent acheter un terrain agricole. Gratuit, en français, anglais et arabe.">
 <meta name="author" content="Hamza Skali">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@350;500;700&display=swap">
 <style>
@@ -12,6 +13,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--fond);color:var(--ink);font:350 16px/1.55 Alexandria,"Avenir Next",system-ui,sans-serif;overflow-x:clip}
+.marque{display:flex;align-items:center;gap:14px}.marque img{flex:none}
 .large{max-width:1120px;margin:auto;padding-inline:20px}
 main{background:var(--bg)}
 a{color:inherit}
@@ -25,7 +27,7 @@ button[aria-pressed=true]{background:var(--ciel);color:#fff;border-color:var(--c
 .petit{font-size:14px;color:var(--doux);margin:0 0 12px}
 .no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;font-style:normal;line-height:1;flex:none}
 
-/* Le ciel, les deux champs, la terre */
+/* The sky, the two fields, the soil */
 header{background:var(--ciel);color:#fff}
 .haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-block:14px}
 .haut>div:first-child{flex:1 1 300px}
@@ -66,7 +68,7 @@ header{background:var(--ciel);color:#fff}
 .eau{display:flex;flex-wrap:wrap;gap:12px 40px}
 .eau>div{flex:0 1 auto}
 
-/* Le reste de la page */
+/* The rest of the page */
 .resume{padding-block:30px 10px}
 .resume ul{margin:0;padding:0;list-style:none;font-size:clamp(18px,2vw,21px);line-height:1.5}
 .resume .petit{margin:14px 0 0}
@@ -122,6 +124,7 @@ footer .sources li{max-width:80ch}
   .mesure,.surface,.sol,.surface small{font-size:13px}
   .carte{grid-template:"choix" "maroc" "cle"/minmax(0,1fr)}
   footer .large,#meilleures{grid-template-columns:minmax(0,1fr)}
+  .marque img{width:40px;height:40px}
   .toutes td{font-size:13px}
   #echelle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
   #detail{min-height:122px}
@@ -131,7 +134,7 @@ footer .sources li{max-width:80ch}
 <body>
 <header>
   <div class="large haut">
-    <div><h1 data-t="titre"></h1><p data-t="intro"></p></div>
+    <div class="marque"><img src="logo.svg" alt="" width="56" height="56"><div><h1 data-t="titre"></h1><p data-t="intro"></p></div></div>
     <div class="langues" id="langues"><button data-langue="fr" lang="fr">Français</button><button data-langue="en" lang="en">English</button><button data-langue="ar" lang="ar">العربية</button></div>
   </div>
 </header>
@@ -202,7 +205,7 @@ footer .sources li{max-width:80ch}
 <script src="regions.js"></script>
 <script src="campagnes.js"></script>
 <script>
-// La langue : T contient les textes de langues.js, aRedessiner les parties à refaire quand elle change
+// Language: T holds the texts from langues.js, aRedessiner the parts to redraw when it changes
 let T = TEXTES.fr;
 const aRedessiner = [];
 const ville = v => T.villes[v] ?? v;
@@ -224,19 +227,19 @@ function changerLangue(langue) {
   document.getElementById("limites").innerHTML = T.limites.map(l => `<li>${l}</li>`).join("");
   document.getElementById("sources").innerHTML = T.sources.map(l => `<li>${l}</li>`).join("").replace("{fin}", jour(CARTE.fin)).replace("{lu}", jour(CARTE.lu));
   for (const f of aRedessiner) f();
-  try { localStorage.setItem("langue", langue); } catch {} // retenue pour la prochaine visite
+  try { localStorage.setItem("langue", langue); } catch {} // remembered for the next visit
 }
 document.getElementById("langues").addEventListener("click", e => { const b = e.target.closest("button"); if (b) changerLangue(b.dataset.langue); });
 
-// La carte
+// The map
 {
 const $ = id => document.getElementById(id);
-const X = 40, Y = 46; // pixels par degré de longitude et de latitude
+const X = 40, Y = 46; // pixels per degree of longitude and latitude
 const x = lon => (lon + 17.4) * X, y = lat => (36.2 - lat) * Y;
 const GRIS = "light-dark(#dfe4e8,#263743)";
 const teintes = (clair, sombre) => clair.map((c, i) => `light-dark(${c},${sombre[i]})`);
 
-// Une couche = une valeur, des seuils, une icône et cinq teintes (les textes sont dans langues.js)
+// A layer = a value, thresholds and five shades (texts are in langues.js)
 const COUCHES = {
   sol: { valeur: c => c.sol, seuils: [35, 45, 55, 65],
     teintes: teintes(["#d8eee6", "#a3d6c5", "#5fb39c", "#2b8872", "#0f5847"], ["#173f37", "#1f6153", "#2f8873", "#5bb39c", "#a8dccd"]) },
@@ -249,23 +252,23 @@ const COUCHES = {
   faux: { valeur: c => c.juges < 23 ? null : Math.round(c.faux / c.juges * 10), seuils: [3, 4, 5, 6],
     teintes: teintes(["#fbe3cf", "#f3bd90", "#e39355", "#c2661f", "#8a3f0b"], ["#4a2e1a", "#7a4a24", "#a8632c", "#d9833f", "#f7b27a"]) },
 };
-// nom, latitude, longitude, position du nom sur la carte (vide : seulement dans la liste)
+// name, latitude, longitude, side of the label on the map (empty: only in the list)
 const VILLES = [["Agadir", 30.42, -9.6, "end"], ["Béni Mellal", 32.34, -6.35], ["Casablanca", 33.57, -7.59, "end"], ["Dakhla", 23.68, -15.96, "start"],
   ["Errachidia", 31.93, -4.42, "start"], ["Fès", 34.03, -5, "start"], ["Kénitra", 34.26, -6.58], ["Laâyoune", 27.15, -13.2, "end"],
   ["Marrakech", 31.63, -7.99, "start"], ["Meknès", 33.9, -5.55], ["Ouarzazate", 30.92, -6.9], ["Oujda", 34.68, -1.91, "end"], ["Rabat", 34.02, -6.84, "end"],
   ["Safi", 32.3, -9.24, "end"], ["Settat", 33, -7.62, "start"], ["Tanger", 35.77, -5.8, "end"], ["Taza", 34.21, -4.01]];
-// Taza est dans Fès-Meknès, mais le centre de sa case tombe dans l'Oriental
+// Taza is in Fès-Meknès, but the centre of its square falls in Oriental
 const REGION_VILLE = { "Taza": "MA-03" };
-let couche = "sol", actif = 0; // actif : l'endroit que change un toucher sur la carte
-const lieux = []; // les deux endroits : { c: case de la carte, nom et ou: textes dans la langue choisie }
+let couche = "sol", actif = 0; // actif: the place changed by a tap on the map
+const lieux = []; // the two places: { c: map square, nom and ou: texts in the chosen language }
 
 const caseDe = (lat, lon) => CARTE.cases.find(c => Math.abs(c.lat - Math.round(lat * 2) / 2) < .01 && Math.abs(c.lon + 180 - Math.round((lon + 180) / .625) * .625) < .01);
 const classe = (k, c) => { const v = COUCHES[k].valeur(c); return v === null ? -1 : COUCHES[k].seuils.filter(s => v >= s).length; };
-// Chiffre court d'une mesure
+// Short figure for a measure
 const court = (k, c) => { const v = COUCHES[k].valeur(c); return v === null ? T[k].rare : T[k].court(Math.round(v)); };
 
 function dessinerCarte() {
-  const texte = 12.5 * 16.7 * X / ($("maroc").clientWidth || 600); // noms lisibles sur téléphone
+  const texte = 12.5 * 16.7 * X / ($("maroc").clientWidth || 600); // labels readable on a phone
   const l = COUCHES[couche], bord = CARTE.contours.map(r => "M" + r.map(([lon, lat]) => `${x(lon).toFixed(1)} ${y(lat).toFixed(1)}`).join("L") + "Z").join("");
   const carre = (c, plus) => `<rect x="${x(c.lon - .3125)}" y="${y(c.lat + .25)}" width="${.625 * X + .5}" height="${.5 * Y + .5}" ${plus}/>`;
   $("maroc").setAttribute("viewBox", `0 0 ${16.7 * X} ${15.7 * Y}`);
@@ -274,7 +277,7 @@ function dessinerCarte() {
     + `</g><path d="${bord}" fill="none" stroke="var(--doux)" stroke-width="1.5"/>`
     + VILLES.filter(v => v[3]).map(([n, lat, lon, cote]) => `<circle cx="${x(lon)}" cy="${y(lat)}" r="3.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/><text class="ville" font-size="${texte}" x="${x(lon) + (cote === "end" ? -1 : 1) * (n === "Settat" ? 22 : 8)}" y="${y(lat) + texte / 3}" text-anchor="${cote}">${ville(n)}</text>`).join("")
     + lieux.map(({ c }, i) => {
-      const cx = x(c.lon) + (i ? 17 : -17), cy = y(c.lat) + (i ? -17 : 17); // le 1 en bas à gauche, le 2 en haut à droite
+      const cx = x(c.lon) + (i ? 17 : -17), cy = y(c.lat) + (i ? -17 : 17); // 1 at the bottom left, 2 at the top right
       return carre(c, 'fill="none" stroke="var(--ink)" stroke-width="3.5"')
         + `<circle cx="${cx}" cy="${cy}" r="${texte * .75}" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/><text x="${cx}" y="${cy + texte * .35}" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:${texte}px">${i + 1}</text>`;
     }).join("");
@@ -290,10 +293,10 @@ function dessinerCarte() {
   $("actif").innerHTML = lieux.map((l, i) => `<button data-lieu="${i}" aria-pressed="${i === actif}"><i class="no">${i + 1}</i>${l.nom()}<b>${court(couche, l.c)}</b></button>`).join("");
 }
 
-// Écart en dessous duquel on dit « à peu près pareil » (choix du projet)
+// Gap below which we say "about the same" (project choice)
 const PROCHE = { sol: () => 3, pluie: (a, b) => Math.max(a, b) * .1, chaleur: () => 1, faux: () => 2, qualite: () => 5 };
 
-// « À environ 60 km d'Agadir » prend une minuscule au milieu d'une phrase
+// "À environ 60 km d'Agadir" takes a lower case inside a sentence
 const enPhrase = t => t[0].toLowerCase() + t.slice(1);
 
 function comparer(k) {
@@ -303,12 +306,12 @@ function comparer(k) {
   return T[k].plus(enPhrase(lieux[a > b ? 0 : 1].ou()));
 }
 
-// Un trait par tranche de 10 mm, réparti dans le ciel (suite de Halton : régulière sans être alignée)
+// One stroke per 10 mm, spread over the sky (Halton sequence: even without being aligned)
 const halton = (i, base) => { let r = 0, f = 1; for (; i; i = Math.floor(i / base)) r += (f /= base) * (i % base); return r; };
 const averse = mm => `<svg aria-hidden="true">${Array.from({ length: Math.round(mm / 10) }, (_, i) =>
   `<svg x="${(halton(i + 1, 2) * 97 + 1).toFixed(1)}%" y="${(halton(i + 1, 3) * 78).toFixed(1)}%" overflow="visible"><path d="M4 0L0 20" stroke="#a9cdea" stroke-width="2.5" stroke-linecap="round"/></svg>`).join("")}</svg>`;
 
-// Dix plants : debout s'il a continué à pleuvoir, couché et sec sinon
+// Ten seedlings: upright if it kept raining, bent and dry otherwise
 const plants = n => `<svg class="plants" viewBox="0 0 380 44" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => i < n
   ? `<path transform="translate(${i * 38 + 19} 4)" d="M0 40C0 26 2 20 11 22M4 27C-2 21-9 24-11 32" fill="none" stroke="#f3a765" stroke-width="4" stroke-linecap="round"/>`
   : `<path transform="translate(${i * 38 + 19} 4)" d="M0 40V8M0 24C-2 14-8 12-12 12-12 20-7 25 0 26M0 18C2 8 8 6 12 6 12 14 7 19 0 20" fill="none" stroke="#8fe0bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</svg>`;
@@ -316,14 +319,14 @@ const plants = n => `<svg class="plants" viewBox="0 0 380 44" aria-hidden="true"
 const photo = r => PHOTOS[r] ? `<img src="${PHOTOS[r].fichier}" alt="${PHOTOS[r].lieu[document.documentElement.lang]}" loading="lazy"><figcaption>${PHOTOS[r].lieu[document.documentElement.lang]}. ${T.photo}${T.deuxPoints}<a href="${PHOTOS[r].page}">${PHOTOS[r].auteur}</a>, <a href="${PHOTOS[r].texte}">${PHOTOS[r].licence}</a></figcaption>` : `<figcaption>${T.sansPhoto}</figcaption>`;
 const nombre = v => v.toLocaleString(T.locale === "ar-MA" ? "en-GB" : T.locale);
 
-// Les deux champs : le ciel, les plants, la terre et son eau
+// The two fields: sky, seedlings, soil and its water
 function dessinerChamps() {
   [...$("champs").children].forEach((champ, i) => {
     const { c, nom, station } = lieux[i], n = COUCHES.faux.valeur(c), choix = $("ville" + (i + 1));
     const [vue, titre, mesures, ciel, surface, sol] = champ.children;
     choix.setAttribute("aria-label", T["ou" + (i + 1)]);
     choix.options[0].textContent = nom();
-    titre.querySelector("small").textContent = choix.value ? "" : nom(); // en entier, si la liste le coupe
+    titre.querySelector("small").textContent = choix.value ? "" : nom(); // in full, in case the list cuts it
     vue.innerHTML = photo(c.region);
     mesures.innerHTML = `<div class="mesure"><b>${court("pluie", c)}</b><span>${T.pluie.detail}${station ? `<br>${T.station(station)}` : ""}</span></div>
       <div class="mesure"><b>${court("chaleur", c)}</b><i style="background:${["#fbe3a0", "#fcd15b", "#f9b233", "#f28a2e", "#e4572e"][classe("chaleur", c)]}"></i><span>${T.chaleur.detail}</span></div>`;
@@ -335,7 +338,7 @@ function dessinerChamps() {
   $("resume").innerHTML = lieux[0].c.lat === lieux[1].c.lat && lieux[0].c.lon === lieux[1].c.lon ? `<li>${T.memeCase}</li>` : Object.keys(COUCHES).map(k => `<li>${comparer(k)}</li>`).join("");
 }
 
-// Note de la terre : note du sol, réduite quand il pleut moins de 450 mm (besoin du blé selon la FAO)
+// Land score: soil score, reduced when it rains less than 450 mm (wheat needs, FAO)
 const noteTerre = c => c.qualite * Math.min(1, c.pluie / 450);
 const mediane = v => { v.sort((a, b) => a - b); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; };
 
@@ -349,7 +352,7 @@ function dessinerRegions() {
     `<tr><td>${T.regions[r]}</td><td><div class="barre"><i style="width:${(note * .85).toFixed(0)}%"></i>${Math.round(note)}</div></td></tr>`).join("");
 }
 
-// Tout redessiner après un changement de lieu ou de carte
+// Redraw everything after a change of place or map
 function afficher() {
   dessinerCarte();
   dessinerChamps();
@@ -379,7 +382,7 @@ $("maroc").addEventListener("click", e => {
   afficher();
 });
 
-// La liste garde le nom français comme valeur et affiche le nom traduit, trié dans la langue
+// The list keeps the French name as its value and shows the translated name, sorted in that language
 function remplirVilles() {
   const options = `<option value="" hidden></option>`
     + VILLES.map(v => v[0]).sort((a, b) => ville(a).localeCompare(ville(b), T.locale)).map(v => `<option value="${v}">${ville(v)}</option>`).join("");
@@ -397,14 +400,14 @@ aRedessiner.push(remplirVilles, afficher, dessinerRegions);
 addEventListener("resize", dessinerCarte);
 }
 
-// La pluie année par année
+// Rain, year by year
 {
 const $ = id => document.getElementById(id);
 const JOURS = 137, HAUT = 16, GAUCHE = 46, ENTETE = 24;
-const MOIS = [[9, 0], [10, 31], [11, 61], [0, 92], [1, 123]]; // numéro du mois, premier jour depuis le 1er octobre
+const MOIS = [[9, 0], [10, 31], [11, 61], [0, 92], [1, 123]]; // month number, first day counted from 1 October
 let zone = "Settat", choisie = 0;
 
-// Dernière campagne en haut
+// Latest season at the top
 const lignes = () => [...ZONES[zone]].reverse();
 const nom = c => `${c.annee}-${c.annee + 1}`;
 const date = (c, jour) => jourMois(new Date(c.annee, 9, 1 + jour));

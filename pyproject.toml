@@ -1,7 +1,7 @@
 [project]
 name = "quand-semer"
 version = "0.1.0"
-description = "Repérer les faux départs de la pluie au Maroc"
+description = "Compare farmland in Morocco: soil, rain, heat and false starts of the rainy season"
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas", "requests", "numcodecs<0.16", "tifffile"]
 

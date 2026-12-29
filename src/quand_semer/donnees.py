@@ -1,7 +1,7 @@
-"""Télécharge la pluie et l'humidité du sol journalières de NASA POWER.
+"""Download daily rain, heat and soil moisture from NASA POWER.
 
-Source : bucket public de NASA POWER sur AWS (données MERRA-2, grille 0,5° x 0,625°).
-Aucune clé n'est nécessaire. Seuls les petits blocs utiles sont téléchargés.
+Source: the public NASA POWER bucket on AWS (MERRA-2 data, 0.5° x 0.625° grid).
+No key is needed. Only the small chunks we use are downloaded.
 """
 from pathlib import Path
 
@@ -15,11 +15,11 @@ URL = (
     "power_merra2_daily_temporal_lst.zarr"
 )
 ORIGINE = pd.Timestamp("1980-12-31")
-N_TEMPS, N_LAT, N_LON = 5844, 15, 15  # taille d'un bloc
+N_TEMPS, N_LAT, N_LON = 5844, 15, 15  # size of one chunk
 
 
 def indices(lat: float, lon: float) -> tuple[int, int]:
-    """Point de grille le plus proche."""
+    """Nearest grid point."""
     return round((lat + 90) / 0.5), round((lon + 180) / 0.625)
 
 
@@ -34,12 +34,12 @@ def _bloc(variable: str, t: int, i: int, j: int, cache: Path) -> np.ndarray | No
         cache.mkdir(parents=True, exist_ok=True)
         fichier.write_bytes(r.content)
     brut = np.frombuffer(Blosc().decode(fichier.read_bytes()), dtype="<f4")
-    # Filtre "fixedscaleoffset" du fichier : valeur = brut / 100 + 1000
+    # "fixedscaleoffset" filter used by the file: value = raw / 100 + 1000
     return brut.reshape(N_TEMPS, N_LAT, N_LON)[:, i % N_LAT, j % N_LON] / 100 + 1000
 
 
 def serie(variable: str, lat: float, lon: float, cache: Path = Path("cache")) -> pd.Series:
-    """Série journalière d'une variable, par exemple PRECTOTCORR (pluie, mm/jour)."""
+    """Daily series of one variable, for example PRECTOTCORR (rain, mm/day)."""
     i, j = indices(lat, lon)
     blocs = [_bloc(variable, t, i, j, cache) for t in range(4)]
     valeurs = np.concatenate([b for b in blocs if b is not None])

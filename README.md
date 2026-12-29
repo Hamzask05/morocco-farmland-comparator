@@ -1,34 +1,35 @@
-# Comparateur de terres agricoles au Maroc
+<img src="web/logo.svg" alt="" width="72">
 
-Comparez le sol, la pluie et la chaleur de deux endroits au Maroc, à partir de plus de
-quarante ans de données de la NASA. En français, anglais et arabe.
+# Morocco farmland comparator
 
-**[Voir le site](https://hamzask05.github.io/morocco-farmland-comparator/)**
+Compare the soil, rain and heat of two places in Morocco, using more than forty years of NASA data.
+The site is in French, English and Arabic.
 
-**Objectif :** aider les agriculteurs à mieux produire, et donner une première idée à ceux qui
-veulent acheter un terrain agricole.
+**[Open the site](https://hamzask05.github.io/morocco-farmland-comparator/)**
 
-- Pour cultiver : voir si les premières pluies sont souvent suivies d'une sécheresse. Il pleut, on
-  sème, puis la sécheresse revient : c'est un « faux départ ».
-- Avant d'acheter : comparer le climat et la qualité estimée du sol. Le site ne
-  remplace ni l'analyse du sol, ni la vérification de l'accès à l'eau et des papiers du terrain.
+**Goal:** help farmers produce more, and give a first idea to people who want to buy farmland.
 
-![La page en français : la carte, puis Settat et Meknès côte à côte](captures/francais.png)
+- For farming: see whether the first rains are often followed by a dry spell. It rains, you sow, then
+  the drought comes back: that is a "false start".
+- Before buying: compare the climate and the estimated soil quality. The site replaces neither a soil
+  test, nor a check of water access and of the land's papers.
+
+![The page in English: the map, then Settat and Meknes side by side](captures/english.png)
 
 <details>
-<summary>Voir la page en anglais, en arabe et sur téléphone</summary>
+<summary>See the page in French, in Arabic and on a phone</summary>
 
-![La page en anglais](captures/anglais.png)
+![The page in French](captures/french.png)
 
-![La page en arabe, de droite à gauche](captures/arabe.png)
+![The page in Arabic, right to left](captures/arabic.png)
 
-<img src="captures/telephone.png" alt="La page en arabe sur téléphone" width="320">
+<img src="captures/phone.png" alt="The page in English on a phone" width="320">
 
 </details>
 
-> Prototype de recherche. Ne pas l'utiliser pour décider d'un vrai semis ou d'un achat.
+> Research prototype. Do not use it to decide on real sowing or on a purchase.
 
-## Lancer
+## Run it
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -37,58 +38,58 @@ pytest
 python -m quand_semer
 ```
 
-## Premier résultat (campagnes 1981 à 2025)
+## First result (1981 to 2025 seasons)
 
-| Zone | Campagnes jugées | Faux départs | Départ médian |
+| Area | Seasons judged | False starts | Median onset |
 | --- | --- | --- | --- |
-| Settat | 42 | 12 | 12 novembre |
-| Meknès | 44 | 14 | 28 octobre |
-| Safi | 41 | 19 | 14 novembre |
+| Settat | 42 | 12 | 12 November |
+| Meknes | 44 | 14 | 28 October |
+| Safi | 41 | 19 | 14 November |
 
-Départ : au moins 20 mm en 3 jours, entre le 1er octobre et le 15 janvier.
-Faux départ : au moins 15 jours secs de suite dans les 30 jours suivants.
+Onset: at least 20 mm in 3 days, between 1 October and 15 January.
+False start: at least 15 dry days in a row within the next 30 days.
 
-La règle de départ (20 mm en 3 jours, puis 30 jours surveillés) vient de Sivakumar, 1988, pour le
-Sahel. Elle n'accepte pas plus de 7 jours secs. Le seuil de 15 jours est un choix du projet, sans
-source, et il change tout : à Settat, on passe de 12 faux départs à 28 avec 10 jours secs, et à 6
-avec 20 jours. Il faut donc le faire valider par un agronome.
+The onset rule (20 mm in 3 days, then 30 days watched) comes from Sivakumar, 1988, for the Sahel. It
+allows no more than 7 dry days. The 15-day threshold is a choice made by this project, without a
+source, and it changes everything: in Settat, 12 false starts become 28 with 10 dry days, and 6 with
+20 days. It still has to be checked by an agronomist.
 
-## Limites
+## Limits
 
-- Une case de la grille mesure environ 55 km : un village peut recevoir une pluie très différente.
-- Les pluies viennent d'un modèle corrigé par des observations (MERRA-2), pas de pluviomètres. Comparé aux
-  stations météo sur 1991-2020 (octobre à mai) :
+- One grid square is about 55 km wide: a village can get very different rain.
+- Rain comes from a model corrected by observations (MERRA-2), not from rain gauges. Compared with
+  weather stations over 1991-2020 (October to May):
 
-  | Ville | Station (mm) | Modèle (mm) | Écart |
+  | City | Station (mm) | Model (mm) | Gap |
   | --- | --- | --- | --- |
-  | Casablanca | 393 | 409 | +4 % |
-  | Safi | 357 | 323 | -9 % |
-  | Taza | 522 | 477 | -9 % |
-  | Agadir | 224 | 247 | +11 % |
-  | Kénitra | 513 | 438 | -15 % |
-  | Rabat | 504 | 422 | -16 % |
-  | Meknès | 426 | 535 | +25 % |
-  | Marrakech | 196 | 263 | +34 % |
-  | Fès | 448 | 618 | +38 % |
-  | Oujda | 240 | 415 | +73 % |
-  | Errachidia | 100 | 205 | +105 % |
-  | Ouarzazate | 79 | 173 | +119 % |
+  | Casablanca | 393 | 409 | +4% |
+  | Safi | 357 | 323 | -9% |
+  | Taza | 522 | 477 | -9% |
+  | Agadir | 224 | 247 | +11% |
+  | Kénitra | 513 | 438 | -15% |
+  | Rabat | 504 | 422 | -16% |
+  | Meknès | 426 | 535 | +25% |
+  | Marrakech | 196 | 263 | +34% |
+  | Fès | 448 | 618 | +38% |
+  | Oujda | 240 | 415 | +73% |
+  | Errachidia | 100 | 205 | +105% |
+  | Ouarzazate | 79 | 173 | +119% |
 
-  Les faux départs sont donc moins sûrs là où l'écart est grand. Settat n'a pas de station dans ce fichier.
-- La qualité du sol vient d'un modèle mondial, pas d'analyses de terrain. La note ne voit ni le sel, ni
-  la profondeur du sol.
-- Pas de prix à l'hectare : nous n'avons trouvé aucune source officielle et réutilisable.
-- Le classement des régions ne tient pas compte de l'irrigation et ne dit rien des prix.
-- Le bucket AWS s'arrêtait au 30 novembre 2026 le 29 décembre. Pour le service en direct, utiliser
-  l'API NASA POWER, dont le retard annoncé est de 2 à 7 jours.
-- Le bon moment pour semer fait débat : du 25 octobre au 25 novembre à Rhamna (Briak et Kebede,
-  2021), en décembre dans la zone favorable (Loudiyi et al., 2026). Ce sont des simulations.
+  False starts are therefore less certain where the gap is large. Settat has no station in this file.
+- Soil quality comes from a global model, not from field tests. The score sees neither salt nor soil
+  depth.
+- No price per hectare: we found no official source that can be reused.
+- The ranking of regions ignores irrigation and says nothing about prices.
+- On 29 December 2026, the AWS bucket stopped at 30 November. A live service should use the NASA POWER
+  API, whose stated delay is 2 to 7 days.
+- The right time to sow is debated: 25 October to 25 November in Rhamna (Briak and Kebede, 2021),
+  December in the favourable zone (Loudiyi et al., 2026). Both are simulations.
 
-## Page web
+## Web page
 
-Ouvrir `web/index.html` dans un navigateur : carte du Maroc (eau dans le sol, qualité du sol, pluie,
-chaleur, faux départs), comparaison de deux endroits, pluie jour par jour à Settat, Meknès et
-Safi, classement des régions. Pour recalculer ses données, dans cet ordre :
+Open `web/index.html` in a browser: map of Morocco (water in the soil, soil quality, rain, heat, false
+starts), comparison of two places, day-by-day rain in Settat, Meknes and Safi, ranking of regions.
+To recompute its data, in this order:
 
 ```bash
 python web/exporter_carte.py
@@ -96,40 +97,41 @@ python web/exporter_sols.py
 python web/exporter.py
 ```
 
-`exporter_sols.py` n'est à relancer que si la carte des sols change.
+`exporter_sols.py` only needs to run again if the soil map changes.
 
-Le 5 de chaque mois, `.github/workflows/mise-a-jour.yml` reprend les données de la NASA, lance les tests et
-remet le site en ligne. Une campagne n'est comptée qu'une fois sa période surveillée finie, le 14 février.
+On the 5th of each month, `.github/workflows/monthly-update.yml` fetches the NASA data, runs the tests
+and puts the site back online. A season only counts once its watched period is over, on 14 February.
 
-La page est en français, anglais et arabe. Tous ses textes sont dans `web/langues.js`.
+All the texts of the page are in `web/langues.js`. Comments are in English; names in the code are in French.
 
 ## Sources
 
-Données et carte :
+Data and map:
 
-- Pluie (PRECTOTCORR), température maximale (T2M_MAX), eau dans le sol (GWETROOT) :
-  [NASA POWER](https://power.larc.nasa.gov/), données MERRA-2 quotidiennes, consultées chaque mois (dates sur la page).
+- Rain (PRECTOTCORR), maximum temperature (T2M_MAX), water in the soil (GWETROOT):
+  [NASA POWER](https://power.larc.nasa.gov/), daily MERRA-2 data, fetched every month (dates on the page).
   *The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research
   Center's Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth
-  Science Division.* ([comment citer](https://power.larc.nasa.gov/docs/referencing/))
-- GWETROOT couvre environ le premier mètre du sol, de 0 (sec) à 1 (saturé) : [définition](https://power.larc.nasa.gov/api/system/manager/parameters/GWETROOT?community=ag&temporal=daily&metadata=true&user=DAVE).
-- Sol : [SoilGrids 2.0](https://doi.org/10.5194/soil-7-217-2021), ISRIC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). pH, carbone organique, cailloux et
-  capacité d'échange, de 0 à 30 cm, médiane de 100 points par case.
-- Seuils de la note du sol : van Velthuizen, Fischer et Nachtergaele (2026), [FAO et IIASA](https://doi.org/10.4060/cd8206en),
-  tableau A4.4, écrit pour le maïs sans irrigation. La note la plus basse est multipliée par la moyenne des autres.
-  La FAO applique cette règle à plusieurs notes séparées. Réunir quatre mesures dans une seule est un choix du projet.
+  Science Division.* ([how to cite](https://power.larc.nasa.gov/docs/referencing/))
+- GWETROOT covers about the first metre of soil, from 0 (dry) to 1 (saturated): [definition](https://power.larc.nasa.gov/api/system/manager/parameters/GWETROOT?community=ag&temporal=daily&metadata=true&user=DAVE).
+- Soil: [SoilGrids 2.0](https://doi.org/10.5194/soil-7-217-2021), ISRIC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). pH, organic carbon, stones and
+  exchange capacity, 0 to 30 cm, median of 100 points per square.
+- Soil score thresholds: van Velthuizen, Fischer and Nachtergaele (2026), [FAO and IIASA](https://doi.org/10.4060/cd8206en),
+  table A4.4, written for rainfed maize. The lowest score is multiplied by the mean of the others.
+  The FAO applies this rule to several separate scores. Merging four measures into one is a project choice.
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). *This adaptation was not created by the Food and Agriculture Organization of the United Nations (FAO) or the International Institute for Applied Systems Analysis (IIASA). FAO nor IIASA are responsible for the content or accuracy of this adaptation. The original English edition shall be the authoritative edition.*
-- Pluie mesurée : [normales officielles 1991-2020](https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/Morocco/CSV/), OMM et NOAA.
-  *WMO Member Nations (2023). WMO Climatological Standard Normals for 1991-2020 (NCEI Accession 0253808), stations du Maroc.
-  NOAA National Centers for Environmental Information. Dataset. https://doi.org/10.25921/800j-vn07.* Consulté le 29 décembre 2026.
-- Besoin en eau du blé, 450 mm au minimum : [FAO](https://www.fao.org/4/s2022e/s2022e02.htm).
-- Limites des régions : [geoBoundaries](https://www.geoboundaries.org/), d'après les
-  [contributeurs d'OpenStreetMap](https://www.openstreetmap.org/copyright), [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
-  Seul le code de région de chaque case est gardé. Cette colonne `region` de `web/carte.js` est donc aussi sous ODbL.
-- Contour du pays : [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), domaine public, version suivant le point de vue marocain.
-- Police de la page : [Alexandria](https://fonts.google.com/specimen/Alexandria), Google Fonts, [SIL OFL 1.1](https://openfontlicense.org/).
+- Measured rain: [official 1991-2020 normals](https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/Morocco/CSV/), WMO and NOAA.
+  *WMO Member Nations (2023). WMO Climatological Standard Normals for 1991-2020 (NCEI Accession 0253808), Moroccan stations.
+  NOAA National Centers for Environmental Information. Dataset. https://doi.org/10.25921/800j-vn07.* Accessed 29 December 2026.
+- Water needs of wheat, 450 mm at least: [FAO](https://www.fao.org/4/s2022e/s2022e02.htm).
+- Region borders: [geoBoundaries](https://www.geoboundaries.org/), from
+  [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+  Only the region code of each square is kept. The `region` field of `web/carte.js` is therefore also under ODbL.
+- Country outline: [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), public domain, Moroccan point of view version.
+- Font: [Alexandria](https://fonts.google.com/specimen/Alexandria), Google Fonts, [SIL OFL 1.1](https://openfontlicense.org/).
+- Logo: drawn for this project.
 
-Photos (réduites à 1200 pixels, recadrées à l'affichage). Chacune garde sa licence, aussi dans les captures d'écran :
+Photos (resized to 1200 pixels, cropped on display). Each keeps its own licence, in the screenshots too:
 
 - `tetouan.jpg` : [Adiluss](https://commons.wikimedia.org/wiki/File:A_Valley_Between_Tetouan_and_Chefchaouen_R%C3%A9gion_of_Rif_Morocco.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - `nador.jpg` : [Remass bjb](https://commons.wikimedia.org/wiki/File:Inaalla_NADOR.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
@@ -141,43 +143,44 @@ Photos (réduites à 1200 pixels, recadrées à l'affichage). Chacune garde sa l
 - `draa.jpg` : [Richard Allaway](https://commons.wikimedia.org/wiki/File:Kasbah,_mountain_and_agriculture_in_the_Draa_Valley_%284486157089%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 - `taroudant.jpg` : [Ali.toufella](https://commons.wikimedia.org/wiki/File:Agricultural_fields_in_Taroudant_Province.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-Pour Guisser, Nador et Chiadma, le lieu vient seulement du titre ou de la catégorie de la photo.
-Le nom de l'auteur mène à la photo d'origine.
+For Guisser, Nador and Chiadma, the place comes only from the photo's title or category.
+Each author's name links to the original photo.
 
-Définitions et études :
+Definitions and studies:
 
-- Ce qui fait changer le prix d'une terre : Agosta et al. (2025), *Land* 14(5), 978, [doi](https://doi.org/10.3390/land14050978), CC BY 4.0.
-  Synthèse d'études de plusieurs pays, sans chiffre marocain.
-- Sivakumar (1988), *Agricultural and Forest Meteorology* 42, 295-305, [doi](https://doi.org/10.1016/0168-1923(88)90039-1). Règle lue dans
-  Kouadio et al. (2026), *Frontiers in Climate*, [doi](https://doi.org/10.3389/fclim.2026.1793665), pas dans l'article d'origine.
-- Briak et Kebede (2021), *Scientific Reports* 11, [doi](https://doi.org/10.1038/s41598-021-02668-3). Résumé lu.
-- Loudiyi et al. (2026), *Next Sustainability* 7, 100298, [doi](https://doi.org/10.1016/j.nxsust.2026.100298). Résumé lu.
+- What changes the price of land: Agosta et al. (2025), *Land* 14(5), 978, [doi](https://doi.org/10.3390/land14050978), CC BY 4.0.
+  A review of studies from several countries, with no Moroccan figures.
+- Sivakumar (1988), *Agricultural and Forest Meteorology* 42, 295-305, [doi](https://doi.org/10.1016/0168-1923(88)90039-1). Rule read in
+  Kouadio et al. (2026), *Frontiers in Climate*, [doi](https://doi.org/10.3389/fclim.2026.1793665), not in the original article.
+- Briak and Kebede (2021), *Scientific Reports* 11, [doi](https://doi.org/10.1038/s41598-021-02668-3). Abstract read.
+- Loudiyi et al. (2026), *Next Sustainability* 7, 100298, [doi](https://doi.org/10.1016/j.nxsust.2026.100298). Abstract read.
 
-Choix du projet, sans source : 15 jours secs, un jour sec à moins de 1 mm, la période du 1er octobre
-au 15 janvier, les limites des couleurs de la carte, les mots « sec » ou « humide » et les écarts en dessous desquels
-deux endroits sont dits « à peu près pareils » (3 points, 10 %, 1 °C, 2 sur 10, et 5 points pour le sol). La « note de la terre » (note du sol, réduite sous 450 mm de pluie)
-et le classement des régions sont aussi des choix du
-projet, comme le minimum de 23 années pour compter les faux départs sur la carte.
+Project choices, without a source: 15 dry days, a dry day being under 1 mm, the period from 1 October to
+15 January, the colour limits of the map, the words "dry" or "moist", the gaps below which two places
+are called "about the same" (3 points, 10%, 1 °C, 2 out of 10, and 5 points for soil), the land score
+(soil score, reduced below 450 mm of rain), the ranking of regions, and the minimum of 23 years to count
+false starts on the map.
 
 ## Structure
 
 ```
-src/quand_semer/donnees.py   télécharge les données NASA
-src/quand_semer/saison.py    départ et faux départ
-src/quand_semer/__main__.py  bilan des trois zones
-web/index.html               carte et graphique des pluies
-web/langues.js               textes en français, anglais, arabe
-web/exporter_carte.py        calcule carte.js, tout le Maroc
-web/exporter_sols.py         ajoute sol et région à carte.js
-web/regions.js               pluie des stations et photos par région
-web/exporter.py              calcule campagnes.js, trois villes
-web/maroc.json               contour du pays
-.github/workflows/           mise à jour mensuelle du site
-tests/                       tests automatiques
+src/quand_semer/donnees.py   downloads the NASA data
+src/quand_semer/saison.py    onset and false start
+src/quand_semer/__main__.py  summary of the three areas
+web/index.html               map, comparison and rain chart
+web/langues.js               texts in French, English and Arabic
+web/exporter_carte.py        computes carte.js, the whole country
+web/exporter_sols.py         adds soil and region to carte.js
+web/regions.js               station rain and photos by region
+web/exporter.py              computes campagnes.js, three cities
+web/maroc.json               country outline
+web/logo.svg                 logo and tab icon
+.github/workflows/           monthly update of the site
+tests/                       automated tests
 ```
 
-À venir : un modèle qui estime la probabilité d'un faux départ, puis une API.
+Next: a model that estimates the probability of a false start, then an API.
 
-## Auteur
+## Author
 
-Hamza Skali. Pour me contacter : [LinkedIn](https://www.linkedin.com/in/hamzaskali) ou [GitHub](https://github.com/Hamzask05).
+Hamza Skali. To contact me: [LinkedIn](https://www.linkedin.com/in/hamzaskali) or [GitHub](https://github.com/Hamzask05).

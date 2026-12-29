@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A raindrop holding a seedling and its soil -->
+  <clipPath id="d"><path d="M32 2C32 2 10 25 10 40a22 22 0 0 0 44 0C54 25 32 2 32 2z"/></clipPath>
+  <g clip-path="url(#d)">
+    <path fill="#a9cdea" d="M0 0h64v64H0z"/>
+    <path fill="#6b472c" d="M0 48q32-7 64 0v16H0z"/>
+    <path fill="none" stroke="#0f6b52" stroke-width="4.5" stroke-linecap="round" d="M32 47V32"/>
+    <path fill="#0f6b52" d="M32 40C31 32 25 29 18 30c1 7 6 11 14 10zM32 33c1-8 6-11 13-10 0 8-5 12-13 10z"/>
+  </g>
+</svg>

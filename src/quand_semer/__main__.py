@@ -1,4 +1,4 @@
-"""Affiche le bilan des campagnes passées : python -m quand_semer"""
+"""Print a summary of past seasons: python -m quand_semer"""
 from .donnees import serie
 from .saison import bilan, campagnes_finies
 
@@ -11,7 +11,7 @@ if __name__ == "__main__":
         juges = b.faux_depart.dropna()
         departs = sorted((d - d.replace(month=10, day=1, year=c)).days for c, d in b.depart.dropna().items())
         print(
-            f"{nom} : {len(b)} campagnes, {b.depart.isna().sum()} sans départ, "
-            f"{int(juges.sum())} faux départs sur {len(juges)} ; "
-            f"départ médian {departs[len(departs) // 2]} jours après le 1er octobre"
+            f"{nom}: {len(b)} seasons, {b.depart.isna().sum()} without an onset, "
+            f"{int(juges.sum())} false starts out of {len(juges)}; "
+            f"median onset {departs[len(departs) // 2]} days after 1 October"
         )

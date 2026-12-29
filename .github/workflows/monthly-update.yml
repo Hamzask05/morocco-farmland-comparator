@@ -1,17 +1,17 @@
-name: Mise à jour du site
+name: Update the site
 
 on:
   schedule:
-    - cron: "17 5 5 * *" # le 5 de chaque mois, à 5 h 17 UTC
+    - cron: "17 5 5 * *" # the 5th of each month, 05:17 UTC
   push:
     branches: [main]
-    paths: ["web/**", ".github/workflows/mise-a-jour.yml"]
-  workflow_dispatch: # bouton « Run workflow » dans l'onglet Actions
+    paths: ["web/**", ".github/workflows/monthly-update.yml"]
+  workflow_dispatch: # "Run workflow" button in the Actions tab
 
-concurrency: mise-a-jour
+concurrency: update-site
 
 permissions:
-  contents: write # enregistrer les nouvelles données
+  contents: write # save the new data
   pages: write
   id-token: write
 
@@ -30,26 +30,26 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest
 
-      - name: Reprendre les données de la NASA
+      - name: Fetch the NASA data
         if: github.event_name != 'push'
         run: |
           python web/exporter_carte.py
           python web/exporter.py
           pytest
 
-      - name: Enregistrer les nouvelles données
+      - name: Save the new data
         if: github.event_name != 'push'
         run: |
           git config user.name "Hamza Skali"
           git config user.email "174116748+Hamzask05@users.noreply.github.com"
           git add web/carte.js web/campagnes.js
-          git diff --cached --quiet || git commit -m "Données de la NASA mises à jour"
+          git diff --cached --quiet || git commit -m "Update NASA data"
           git push
 
-      - name: Préparer les fichiers du site
+      - name: Prepare the site files
         run: |
           mkdir site
-          cp -R web/index.html web/*.js web/photos site/
+          cp -R web/index.html web/*.js web/logo.svg web/photos site/
 
       - uses: actions/upload-pages-artifact@v5
         with:

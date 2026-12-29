@@ -1,9 +1,9 @@
-"""Prépare la carte : python web/exporter_carte.py
+"""Prepare the map: python web/exporter_carte.py
 
-Pour chaque case de la grille NASA qui touche le Maroc : faux départs passés, pluie,
-chaleur du printemps et humidité du sol. La qualité du sol et la région, qui ne changent pas
-chaque mois, sont reprises de l'ancien carte.js (voir exporter_sols.py).
-Contour : Natural Earth (domaine public), version « point de vue marocain ».
+For each NASA grid square touching Morocco: past false starts, rain, spring heat and
+soil moisture. Soil quality and region do not change every month, so they are kept from
+the previous carte.js (see exporter_sols.py).
+Outline: Natural Earth (public domain), Moroccan point of view version.
 """
 import json
 from concurrent.futures import ThreadPoolExecutor
@@ -18,11 +18,11 @@ from quand_semer.saison import bilan, campagnes_finies
 DOSSIER = Path(__file__).parent
 PAS_LAT, PAS_LON = 0.5, 0.625
 SAISON = [10, 11, 12, 1, 2, 3, 4, 5]
-JOURS_SAISON = 243.25  # d'octobre à mai
+JOURS_SAISON = 243.25  # October to May
 
 
 def dedans(lon: float, lat: float, contours: list) -> bool:
-    """Le point est-il dans le pays ? (on compte les bords croisés vers l'est)"""
+    """Is the point inside the country? (count the borders crossed going east)"""
     croise = False
     for contour in contours:
         for (x1, y1), (x2, y2) in zip(contour, contour[1:] + contour[:1]):
@@ -32,7 +32,7 @@ def dedans(lon: float, lat: float, contours: list) -> bool:
 
 
 def cases(contours: list) -> list[tuple[float, float]]:
-    """Centres (lat, lon) des cases dont au moins un point testé est dans le pays."""
+    """Centres (lat, lon) of squares with at least one tested point in the country."""
     essais = np.linspace(-0.5, 0.5, 5)
     trouvees = []
     for lat in np.arange(20.5, 36.5, PAS_LAT):
@@ -43,7 +43,7 @@ def cases(contours: list) -> list[tuple[float, float]]:
 
 
 def moyenne(s: pd.Series, mois: list[int]) -> float:
-    """Moyenne des jours de ces mois, sur les campagnes complètes (octobre à mai)."""
+    """Mean of the days in these months, over complete seasons (October to May)."""
     fin = s.index[-1]
     derniere = fin.year if (fin.month, fin.day) >= (5, 31) else fin.year - 1
     s = s["1981-10-01":f"{derniere}-05-31"]
@@ -70,7 +70,7 @@ def resume(lat: float, lon: float) -> dict:
 if __name__ == "__main__":
     contours = json.loads((DOSSIER / "maroc.json").read_text())
     points = cases(contours)
-    for lat, lon in points[::8]:  # remplit le cache avant de paralléliser
+    for lat, lon in points[::8]:  # fill the cache before going parallel
         for variable in ("PRECTOTCORR", "T2M_MAX", "GWETROOT"):
             serie(variable, lat, lon)
     with ThreadPoolExecutor(8) as groupe:
@@ -81,11 +81,11 @@ if __name__ == "__main__":
         texte = fichier.read_text(encoding="utf-8").removeprefix("const CARTE = ").rstrip(";\n")
         anciennes = {(c["lat"], c["lon"]): c for c in json.loads(texte)["cases"]}
     carte = {
-        "fin": str(serie("PRECTOTCORR", *points[0]).index[-1].date()),  # dernier jour de données
-        "lu": str(pd.Timestamp.today().date()),  # jour où elles ont été téléchargées
+        "fin": str(serie("PRECTOTCORR", *points[0]).index[-1].date()),  # last day of data
+        "lu": str(pd.Timestamp.today().date()),  # day it was downloaded
         "contours": contours,
         "cases": [anciennes.get((c["lat"], c["lon"]), {}) | c for c in nouvelles],
     }
     texte = json.dumps(carte, separators=(",", ":"))
     fichier.write_text(f"const CARTE = {texte};\n", encoding="utf-8")
-    print(len(carte["cases"]), "cases")
+    print(len(carte["cases"]), "squares")

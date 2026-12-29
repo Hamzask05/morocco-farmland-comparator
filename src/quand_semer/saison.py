@@ -1,6 +1,6 @@
-"""Définit le départ des pluies et le « faux départ ».
+"""Define the onset of the rains and the "false start".
 
-Les seuils sont des hypothèses de travail, à faire valider par un agronome.
+The thresholds are working assumptions, still to be checked by an agronomist.
 """
 from dataclasses import dataclass
 
@@ -9,25 +9,25 @@ import pandas as pd
 
 @dataclass(frozen=True)
 class Regle:
-    debut: str = "10-01"  # premier jour où l'on envisage de semer (mois-jour)
-    fin: str = "01-15"  # dernier jour possible
-    pluie_mm: float = 20.0  # pluie cumulée qui déclenche le semis...
-    sur_jours: int = 3  # ...sur ce nombre de jours
-    jour_sec_mm: float = 1.0  # en dessous, le jour compte comme sec
-    sec_jours: int = 15  # durée de sécheresse qui menace les semis
-    horizon: int = 30  # période surveillée après le déclenchement
+    debut: str = "10-01"  # first day we consider sowing (month-day)
+    fin: str = "01-15"  # last possible day
+    pluie_mm: float = 20.0  # total rain that triggers sowing...
+    sur_jours: int = 3  # ...over this many days
+    jour_sec_mm: float = 1.0  # below this, the day counts as dry
+    sec_jours: int = 15  # length of dry spell that threatens seedlings
+    horizon: int = 30  # period watched after the trigger
 
 
 def campagnes_finies(fin: pd.Timestamp, regle: Regle = Regle()) -> range:
-    """Campagnes dont toute la période surveillée est connue au jour `fin`, depuis 1981."""
+    """Seasons whose whole watched period is known on day `fin`, since 1981."""
     surveillee = pd.Timestamp(f"{fin.year}-{regle.fin}") + pd.Timedelta(days=regle.horizon)
     return range(1981, fin.year if fin >= surveillee else fin.year - 1)
 
 
 def declencheurs(pluie: pd.Series, annee: int, regle: Regle = Regle()) -> pd.DatetimeIndex:
-    """Jours de la campagne `annee` où la règle de pluie est remplie.
+    """Days of season `annee` when the rain rule is met.
 
-    N'utilise que la pluie connue à la date considérée.
+    Only uses rain already known on the day itself.
     """
     cumul = pluie.rolling(regle.sur_jours).sum()
     fenetre = cumul[f"{annee}-{regle.debut}" : f"{annee + 1}-{regle.fin}"]
@@ -35,7 +35,7 @@ def declencheurs(pluie: pd.Series, annee: int, regle: Regle = Regle()) -> pd.Dat
 
 
 def plus_longue_seche(pluie: pd.Series, jour: pd.Timestamp, regle: Regle = Regle()) -> int | None:
-    """Plus longue suite de jours secs après `jour`, ou None si les données manquent."""
+    """Longest run of dry days after `jour`, or None if data is missing."""
     suite = pluie[jour + pd.Timedelta(days=1) : jour + pd.Timedelta(days=regle.horizon)]
     if len(suite) < regle.horizon:
         return None
@@ -47,7 +47,7 @@ def plus_longue_seche(pluie: pd.Series, jour: pd.Timestamp, regle: Regle = Regle
 
 
 def bilan(pluie: pd.Series, annees: range, regle: Regle = Regle()) -> pd.DataFrame:
-    """Une ligne par campagne : premier déclenchement et faux départ éventuel."""
+    """One row per season: first trigger and false start, if any."""
     lignes = []
     for annee in annees:
         jours = declencheurs(pluie, annee, regle)

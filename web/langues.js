@@ -1,5 +1,5 @@
-// Tous les textes de la page, dans les trois langues.
-// Les mêmes clés doivent exister partout.
+// All the texts of the page, in the three languages.
+// The same keys must exist in each of them.
 const TEXTES = {
   fr: {
     locale: "fr-FR", sens: "ltr",
