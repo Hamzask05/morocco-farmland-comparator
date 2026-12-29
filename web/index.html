@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Quand semer ?</title>
-<meta name="description" content="Page en français, anglais et arabe sur le climat d'un champ au Maroc : eau dans le sol, pluie, chaleur et fausses pluies, avec une carte en couleurs et la pluie jour par jour à Settat, Meknès et Safi.">
+<title>Comparateur de terres agricoles au Maroc</title>
+<meta name="description" content="Comparateur de terres agricoles au Maroc : comparez l'eau dans le sol, la pluie, la chaleur et les fausses pluies de deux endroits, à partir de plus de quarante ans de données de la NASA. Pour les agriculteurs et pour ceux qui veulent acheter un terrain agricole. Gratuit, en français, anglais et arabe.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@350;500;700&display=swap">
 <style>
@@ -14,7 +14,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:350 16px/1.55 Alexandri
 .large{max-width:1080px;margin:auto;padding-inline:20px}
 header{background:var(--bande);color:#fff;padding-block:28px}
 header .large{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 28px;align-items:end}
-h1{font-size:clamp(30px,5.4vw,48px);line-height:1.1;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(27px,4.2vw,40px);line-height:1.15;font-weight:700;margin:0;text-wrap:balance}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.4}
 .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
 button{font:inherit;color:#fff;background:transparent;border:1px solid #ffffff80;border-radius:6px;padding:10px 12px;min-height:44px;text-align:start;cursor:pointer}
 button b{display:block;font-weight:700;font-size:18px}
@@ -28,6 +29,11 @@ section{padding-block:30px}
 @media(max-width:600px){#detail{min-height:122px}}
 svg#carte{display:block;width:100%;touch-action:pan-y;cursor:pointer}
 svg text{fill:var(--doux);font-size:13px}
+.intro{margin:8px 0 0;max-width:46ch}
+.projet{border-top:1px solid var(--trait)}
+.projet p{max-width:68ch;margin:0 0 12px}
+.projet h3{font-size:18px;margin:0 0 4px}
+#publics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:20px}
 .limites{border-top:1px solid var(--trait)}
 .limites p,.limites li{max-width:68ch}
 .limites ul{padding-inline-start:20px}
@@ -39,23 +45,35 @@ th,td{text-align:start;padding:6px 0;padding-inline-end:8px;border-bottom:1px so
 .couches{grid-area:couches;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .couches button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;align-items:center;align-content:center;padding:10px}
 .couches svg{grid-row:span 2;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.couches span{font-size:14px;line-height:1.25}
-.couches b{font-size:19px;line-height:1.3}
+.couches span{grid-row:span 2;font-size:14px;line-height:1.25}
 .plan{grid-area:plan}.reponse{grid-area:reponse}
 .pluies{grid-area:pluies;border-top:1px solid var(--trait);padding-block:24px 0}
 #maroc{display:block;width:100%;height:auto;cursor:pointer}
 #maroc .ville{font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:.25em;stroke-linejoin:round;pointer-events:none}
 .echelle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0 4px;padding:0;list-style:none;font-size:13px;line-height:1.25;text-align:center}
-.echelle li{padding-top:20px;position:relative}
-.echelle i{display:block;height:14px;margin-bottom:5px}
-.echelle .ici::before{content:"";position:absolute;top:5px;left:calc(50% - 8px);border:8px solid transparent;border-top:11px solid var(--ink);border-bottom:0}
+.echelle li{padding-top:24px;position:relative}
+.echelle i.teinte{display:block;height:14px;margin-bottom:5px}
+.echelle span{position:absolute;inset:0 0 auto;display:flex;justify-content:center;gap:2px}
 .echelle .ici{font-weight:700}
+.no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;font-style:normal;line-height:1}
+header .no{background:#fff;color:#174f86}
 .petit i{display:inline-block;width:14px;height:14px;margin-inline-end:6px;vertical-align:-2px}
 label{font-weight:500;display:block;margin-bottom:6px}
 select{font:inherit;width:100%;min-height:48px;padding:8px 12px;color:var(--ink);background:var(--bg);border:1px solid var(--doux);border-radius:6px}
-#lieu{margin:0 0 6px}
+#lieux{margin:0 0 6px}
+.choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+#actif{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 10px}
+#tableau{font-size:16px;margin-bottom:18px}
+#tableau th{font-weight:500;line-height:1.3}
+#tableau td{font-weight:700;font-size:18px;white-space:nowrap}
+#tableau small{display:block;font-weight:350;color:var(--doux);font-size:13px}
+#tableau .choisie>*{background:var(--choix)}
+#tableau th:first-child{padding-inline-start:8px}
+#details{display:grid;gap:12px}
+#details p{margin:0;font-size:15px}
+#details h3{font-size:16px;margin:0}
 #reponse{font-size:22px;line-height:1.35;margin:0 0 14px;text-wrap:pretty}
-#annees{display:block;width:100%;max-width:380px;height:auto}
+.annees{display:block;width:100%;max-width:300px;height:auto;margin-top:6px}
 .petit{font-size:14px;color:var(--doux);margin:0 0 10px}
 .clair button{color:var(--ink);border-color:var(--doux)}
 .clair button[aria-pressed=true]{background:var(--bande);color:#fff;border-color:var(--bande)}
@@ -64,30 +82,34 @@ svg{direction:ltr}
 .langues{grid-column:1/-1;display:flex;justify-content:flex-end;gap:4px}
 .langues button{border-color:transparent;padding:8px 12px;font-size:15px}
 .langues button[aria-pressed=true]{border-color:#fff;background:transparent;color:#fff;font-weight:700}
-@media(max-width:700px){header{padding-block:20px}header .large{grid-template-columns:minmax(0,1fr)}.carte{grid-template:"couches" auto "reponse" auto "plan" auto "pluies" auto/minmax(0,1fr);gap:20px;padding-top:20px}.couches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#publics{grid-template-columns:minmax(0,1fr)}header{padding-block:20px}header .large{grid-template-columns:minmax(0,1fr)}.carte{grid-template:"couches" auto "reponse" auto "plan" auto "pluies" auto/minmax(0,1fr);gap:20px;padding-top:20px}.couches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header><div class="large">
   <div class="langues" id="langues"><button data-langue="fr" lang="fr">Français</button><button data-langue="en" lang="en">English</button><button data-langue="ar" lang="ar">العربية</button></div>
-  <h1 data-t="titre"></h1>
   <div>
-    <label for="ville" data-t="ou"></label>
-    <select id="ville"></select>
+    <h1 data-t="titre"></h1>
+    <p class="intro" data-t="intro"></p>
+  </div>
+  <div class="choix">
+    <div><label for="ville1"><i class="no">1</i> <span data-t="ou1"></span></label><select id="ville1"></select></div>
+    <div><label for="ville2"><i class="no">2</i> <span data-t="ou2"></span></label><select id="ville2"></select></div>
   </div>
 </div></header>
 <main class="large">
   <section class="carte">
     <div class="couches clair" id="couches"></div>
     <div class="reponse" aria-live="polite">
-      <h2 id="lieu"></h2>
+      <h2 id="lieux"></h2>
       <p id="reponse"></p>
-      <svg id="annees" viewBox="0 0 380 44" aria-hidden="true"></svg>
-      <p class="petit" id="precision"></p>
+      <table id="tableau"></table>
+      <div id="details"></div>
     </div>
     <div class="plan">
       <h2 id="question"></h2>
       <p class="petit" data-t="toucher"></p>
+      <div class="zones clair" id="actif"></div>
       <ul class="echelle" id="echelle"></ul>
       <p class="petit" id="vide"></p>
       <svg id="maroc" role="img"></svg>
@@ -105,6 +127,11 @@ svg{direction:ltr}
     <svg id="carte" tabindex="0" role="img"></svg>
     <details><summary data-t="tableau"></summary><table><thead><tr id="colonnes"></tr></thead><tbody id="lignes"></tbody></table></details>
   </section>
+  </section>
+  <section class="projet">
+    <h2 data-t="projetTitre"></h2>
+    <div id="projet"></div>
+    <div id="publics"></div>
   </section>
   <section class="limites">
     <h2 data-t="limitesTitre"></h2>
@@ -131,6 +158,8 @@ function changerLangue(langue) {
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = T[e.dataset.t];
   for (const b of document.querySelectorAll("[data-langue]")) b.setAttribute("aria-pressed", b.dataset.langue === langue);
   document.getElementById("colonnes").innerHTML = T.colonnes.map(c => `<th>${c}</th>`).join("");
+  document.getElementById("projet").innerHTML = T.projet.map(l => `<p>${l}</p>`).join("");
+  document.getElementById("publics").innerHTML = T.publics.map(([qui, quoi]) => `<div><h3>${qui}</h3><p>${quoi}</p></div>`).join("");
   document.getElementById("limites").innerHTML = T.limites.map(l => `<li>${l}</li>`).join("");
   document.getElementById("sources").innerHTML = T.sources.map(l => `<li>${l}</li>`).join("");
   for (const f of aRedessiner) f();
@@ -166,14 +195,15 @@ const VILLES = [["Agadir", 30.42, -9.6, "end"], ["Béni Mellal", 32.34, -6.35], 
   ["Errachidia", 31.93, -4.42, "start"], ["Fès", 34.03, -5, "start"], ["Kénitra", 34.26, -6.58], ["Laâyoune", 27.15, -13.2, "end"],
   ["Marrakech", 31.63, -7.99, "start"], ["Meknès", 33.9, -5.55], ["Ouarzazate", 30.92, -6.9], ["Oujda", 34.68, -1.91, "end"], ["Rabat", 34.02, -6.84, "end"],
   ["Safi", 32.3, -9.24, "end"], ["Settat", 33, -7.62, "start"], ["Tanger", 35.77, -5.8, "end"], ["Taza", 34.21, -4.01]];
-let couche = "sol", ici, lieu; // lieu : fonction qui donne le nom de l'endroit dans la langue choisie
+let couche = "sol", actif = 0; // actif : l'endroit que change un toucher sur la carte
+const lieux = []; // les deux endroits : { c: case de la carte, nom et ou: textes dans la langue choisie }
 
 const caseDe = (lat, lon) => CARTE.cases.find(c => Math.abs(c.lat - Math.round(lat * 2) / 2) < .01 && Math.abs(c.lon + 180 - Math.round((lon + 180) / .625) * .625) < .01);
 const classe = (k, c) => { const v = COUCHES[k].valeur(c); return v === null ? -1 : COUCHES[k].seuils.filter(s => v >= s).length; };
 // « Plus humide que 7 endroits sur 10 » : compare la case à toutes celles du pays
 const rang = (k, c) => T.rang(Math.round(CARTE.cases.filter(a => a[k] < c[k]).length / CARTE.cases.length * 10), T[k].mot);
 
-// Chiffre court du bouton, puis phrase et précision de la réponse
+// Chiffre court du tableau, puis phrase et précision de la réponse
 const court = (k, c) => { const v = COUCHES[k].valeur(c); return v === null ? T.faux.rare : T[k].court(Math.round(v)); };
 function textes(k, c) {
   const v = COUCHES[k].valeur(c);
@@ -191,29 +221,55 @@ function dessinerCarte() {
     + CARTE.cases.map(c => { const k = classe(couche, c); return carre(c, `style="fill:${k < 0 ? GRIS : l.teintes[k]}"`); }).join("")
     + `</g><path d="${bord}" fill="none" stroke="var(--doux)" stroke-width="1.5"/>`
     + VILLES.filter(v => v[3]).map(([n, lat, lon, cote]) => `<circle cx="${x(lon)}" cy="${y(lat)}" r="3.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/><text class="ville" font-size="${texte}" x="${x(lon) + (cote === "end" ? -1 : 1) * (n === "Settat" ? 22 : 8)}" y="${y(lat) + texte / 3}" text-anchor="${cote}">${ville(n)}</text>`).join("")
-    + (ici ? carre(ici, 'fill="none" stroke="var(--ink)" stroke-width="3.5"') : "");
+    + lieux.map(({ c }, i) => {
+      const cx = x(c.lon) + (i ? 17 : -17), cy = y(c.lat) - 17;
+      return carre(c, 'fill="none" stroke="var(--ink)" stroke-width="3.5"')
+        + `<circle cx="${cx}" cy="${cy}" r="${texte * .75}" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/><text x="${cx}" y="${cy + texte * .35}" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:${texte}px">${i + 1}</text>`;
+    }).join("");
   $("question").textContent = T[couche].question;
   $("maroc").setAttribute("aria-label", T.carteAide);
-  const k = classe(couche, ici);
-  $("echelle").innerHTML = T[couche].noms.map((n, i) => `<li${i === k ? ' class="ici"' : ""}><i style="background:${l.teintes[i]}"></i>${n}</li>`).join("");
+  const classes = lieux.map(({ c }) => classe(couche, c));
+  $("echelle").innerHTML = T[couche].noms.map((n, i) => {
+    const ici = classes.flatMap((k, j) => k === i ? `<i class="no">${j + 1}</i>` : []).join("");
+    return `<li${ici && ' class="ici"'}><span>${ici}</span><i class="teinte" style="background:${l.teintes[i]}"></i>${n}</li>`;
+  }).join("");
   $("vide").innerHTML = T[couche].vide ? `<i style="background:${GRIS}"></i>${T[couche].vide}` : "";
   for (const b of $("couches").children) {
     b.setAttribute("aria-pressed", b.dataset.couche === couche);
     b.querySelector("span").textContent = T[b.dataset.couche].nom;
-    b.querySelector("b").textContent = court(b.dataset.couche, ici);
   }
 }
 
+// Écart en dessous duquel on dit « à peu près pareil » (choix du projet)
+const PROCHE = { sol: () => 3, pluie: (a, b) => Math.max(a, b) * .1, chaleur: () => 1, faux: () => 2 };
+
+// « À environ 60 km d'Agadir » prend une minuscule au milieu d'une phrase
+const enPhrase = t => t[0].toLowerCase() + t.slice(1);
+
+function comparer(k) {
+  const [a, b] = lieux.map(({ c }) => COUCHES[k].valeur(c));
+  if (lieux[0].c === lieux[1].c) return T.memeCase;
+  if (a === null || b === null) return T.faux.rareDeux;
+  if (Math.abs(a - b) < PROCHE[k](a, b)) return T[k].pareil;
+  return T[k].plus(enPhrase(lieux[a > b ? 0 : 1].ou()));
+}
+
+// Dix plants : debout s'il a continué à pleuvoir, couché et sec sinon
+const plants = n => `<svg class="annees" viewBox="0 0 380 44" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => i < n
+  ? `<path transform="translate(${i * 38 + 19} 0)" d="M0 40C0 26 2 20 11 22M4 27C-2 21-9 24-11 32" fill="none" stroke="var(--sec)" stroke-width="3.5" stroke-linecap="round"/>`
+  : `<path transform="translate(${i * 38 + 19} 0)" d="M0 40V8M0 24C-2 14-8 12-12 12-12 20-7 25 0 26M0 18C2 8 8 6 12 6 12 14 7 19 0 20" fill="none" stroke="light-dark(#2b8872,#5bb39c)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</svg>`;
+
 function repondre() {
-  const [phrase, precision] = textes(couche, ici), n = couche === "faux" ? COUCHES.faux.valeur(ici) : null;
-  $("lieu").textContent = lieu();
-  $("reponse").textContent = phrase;
-  $("precision").textContent = precision;
-  $("annees").style.display = n === null ? "none" : "";
-  // Dix plants : debout s'il a continué à pleuvoir, couché et sec sinon
-  $("annees").innerHTML = n === null ? "" : Array.from({ length: 10 }, (_, i) => i < n
-    ? `<path transform="translate(${i * 38 + 19} 0)" d="M0 40C0 26 2 20 11 22M4 27C-2 21-9 24-11 32" fill="none" stroke="var(--sec)" stroke-width="3.5" stroke-linecap="round"/>`
-    : `<path transform="translate(${i * 38 + 19} 0)" d="M0 40V8M0 24C-2 14-8 12-12 12-12 20-7 25 0 26M0 18C2 8 8 6 12 6 12 14 7 19 0 20" fill="none" stroke="light-dark(#2b8872,#5bb39c)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  const tete = lieux.map((l, i) => `<i class="no">${i + 1}</i> ${l.nom()}`);
+  $("lieux").textContent = T.et(lieux[0].nom(), lieux[1].nom === lieux[1].ou ? enPhrase(lieux[1].nom()) : lieux[1].nom());
+  $("reponse").textContent = comparer(couche);
+  $("tableau").innerHTML = `<thead><tr><td></td>${tete.map(t => `<th scope="col">${t}</th>`).join("")}</tr></thead><tbody>`
+    + Object.keys(COUCHES).map(k => `<tr${k === couche ? ' class="choisie"' : ""}><th scope="row">${T[k].nom}<small>${T[k].quand}</small></th>${lieux.map(({ c }) => `<td>${court(k, c)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  $("details").innerHTML = lieux.map(({ c }, i) => {
+    const [phrase, precision] = textes(couche, c), n = couche === "faux" ? COUCHES.faux.valeur(c) : null;
+    return `<div><h3>${tete[i]}</h3>${n === null ? "" : plants(n)}<p>${phrase} ${precision}</p></div>`;
+  }).join("");
+  $("actif").innerHTML = tete.map((t, i) => `<button data-lieu="${i}" aria-pressed="${i === actif}">${t}</button>`).join("");
 }
 
 // Tout redessiner après un changement de lieu ou de carte
@@ -222,38 +278,43 @@ function afficher() {
   repondre();
 }
 
-function allerVille(n) {
+function allerVille(i, n) {
   const [, lat, lon] = VILLES.find(v => v[0] === n);
-  ici = caseDe(lat, lon);
-  lieu = () => T.a(ville(n));
-  afficher();
+  lieux[i] = { c: caseDe(lat, lon), nom: () => ville(n), ou: () => T.a(ville(n)) };
 }
 
-$("couches").innerHTML = Object.entries(COUCHES).map(([k, l]) => `<button data-couche="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.icone}</svg><span></span><b></b></button>`).join("");
+$("couches").innerHTML = Object.entries(COUCHES).map(([k, l]) => `<button data-couche="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.icone}</svg><span></span></button>`).join("");
 $("couches").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { couche = b.dataset.couche; afficher(); } });
-$("ville").addEventListener("change", e => allerVille(e.target.value));
+for (const i of [0, 1]) $("ville" + (i + 1)).addEventListener("change", e => { allerVille(i, e.target.value); actif = i; afficher(); });
+$("actif").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b) { actif = +b.dataset.lieu; repondre(); $("actif").children[actif].focus(); }
+});
 $("maroc").addEventListener("click", e => {
   const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($("maroc").getScreenCTM().inverse());
   const lon = p.x / X - 17.4, lat = 36.2 - p.y / Y, c = caseDe(lat, lon);
   if (!c) return;
-  ici = c;
   const loin = v => Math.hypot((v[1] - lat) * 111, (v[2] - lon) * 111 * Math.cos(lat * Math.PI / 180));
   const proche = VILLES.reduce((a, b) => loin(a) < loin(b) ? a : b), km = Math.round(loin(proche) / 10) * 10;
-  $("ville").value = "";
-  lieu = () => km < 20 ? T.pres(ville(proche[0])) : T.loin(km, ville(proche[0]));
+  $("ville" + (actif + 1)).value = "";
+  const ou = () => km < 20 ? T.pres(ville(proche[0])) : T.loin(km, ville(proche[0]));
+  lieux[actif] = { c, nom: ou, ou };
   afficher();
 });
 
 // La liste garde le nom français comme valeur et affiche le nom traduit, trié dans la langue
 function remplirVilles() {
-  const choix = $("ville").value;
-  $("ville").innerHTML = `<option value="" hidden>${T.autreLieu}</option>`
+  const options = `<option value="" hidden>${T.autreLieu}</option>`
     + VILLES.map(v => v[0]).sort((a, b) => ville(a).localeCompare(ville(b), T.locale)).map(v => `<option value="${v}">${ville(v)}</option>`).join("");
-  $("ville").value = choix;
+  for (const id of ["ville1", "ville2"]) {
+    const choix = $(id).value;
+    $(id).innerHTML = options;
+    $(id).value = choix;
+  }
 }
 remplirVilles();
-$("ville").value = "Settat";
-allerVille("Settat");
+["Settat", "Meknès"].forEach((n, i) => { $("ville" + (i + 1)).value = n; allerVille(i, n); });
+afficher();
 aRedessiner.push(remplirVilles, afficher);
 addEventListener("resize", dessinerCarte);
 }

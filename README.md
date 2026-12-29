@@ -1,8 +1,30 @@
-# Quand semer ?
+# Comparateur de terres agricoles au Maroc
 
-Repérer les faux départs de la pluie au Maroc : il pleut, on sème, puis la sécheresse revient.
+Comparez l'eau dans le sol, la pluie et la chaleur de deux endroits au Maroc, à partir de plus de
+quarante ans de données de la NASA. En français, anglais et arabe.
 
-> Prototype de recherche. Ne pas l'utiliser pour décider d'un vrai semis.
+**Objectif :** aider les agriculteurs à mieux produire, et donner une première idée du climat à ceux
+qui veulent acheter un terrain agricole.
+
+- Pour cultiver : voir si les premières pluies sont souvent suivies d'une sécheresse. Il pleut, on
+  sème, puis la sécheresse revient : c'est un « faux départ ».
+- Avant d'acheter : comparer le climat de deux endroits. Le site ne remplace ni l'analyse du sol, ni
+  la vérification de l'accès à l'eau et des papiers du terrain.
+
+![La page en français : comparaison de Settat et Meknès](captures/francais.png)
+
+<details>
+<summary>Voir la page en anglais, en arabe et sur téléphone</summary>
+
+![La page en anglais](captures/anglais.png)
+
+![La page en arabe, de droite à gauche](captures/arabe.png)
+
+<img src="captures/telephone.png" alt="La page en arabe sur téléphone" width="320">
+
+</details>
+
+> Prototype de recherche. Ne pas l'utiliser pour décider d'un vrai semis ou d'un achat.
 
 ## Lancer
 
@@ -40,8 +62,8 @@ avec 20 jours. Il faut donc le faire valider par un agronome.
 
 ## Page web
 
-Ouvrir `web/index.html` dans un navigateur : carte du Maroc (eau dans le sol, pluie, chaleur,
-faux départs) et pluie jour par jour à Settat, Meknès et Safi. Pour recalculer ses données :
+Ouvrir `web/index.html` dans un navigateur : comparaison de deux endroits, carte du Maroc (eau dans
+le sol, pluie, chaleur, faux départs) et pluie jour par jour à Settat, Meknès et Safi. Pour recalculer ses données :
 
 ```bash
 python web/exporter_carte.py
@@ -71,7 +93,8 @@ Définitions et études :
 - Loudiyi et al. (2026), *Next Sustainability* 7, 100298, [doi](https://doi.org/10.1016/j.nxsust.2026.100298). Résumé lu.
 
 Choix du projet, sans source : 15 jours secs, un jour sec à moins de 1 mm, la période du 1er octobre
-au 15 janvier, les limites des couleurs de la carte et les mots « sec » ou « humide ».
+au 15 janvier, les limites des couleurs de la carte, les mots « sec » ou « humide » et les écarts en dessous desquels
+deux endroits sont dits « à peu près pareils » (3 points, 10 %, 1 °C, 2 sur 10).
 
 ## Structure
 
